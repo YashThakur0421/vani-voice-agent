@@ -17,6 +17,14 @@
 </p>
 
 <p align="center">
+  <a href="https://vani-voice-agent.vercel.app"><img alt="Live demo: click to visit the website" src="https://img.shields.io/badge/Live%20demo-Click%20to%20visit%20the%20website-F5B400?style=for-the-badge&labelColor=17203A&logo=vercel&logoColor=white"></a>
+</p>
+
+<p align="center">
+  <sub>Or open <a href="https://vani-voice-agent.vercel.app">vani-voice-agent.vercel.app</a>. It runs on free hosting: a call lasts up to about 4 minutes, the first visit can take a few seconds to wake up, and answers can be slow when the free AI service is busy. Please do not share real personal details.</sub>
+</p>
+
+<p align="center">
   <img src="docs/images/talk.png" alt="The talk page during a call with Vani" width="92%">
   <br>
   <sub>The talk page during a call. A staged conversation for this picture.</sub>
@@ -366,17 +374,6 @@ The search index is rebuilt every time the server starts, so there is nothing el
 - **The free voice service is unofficial.** `edge-tts` uses the same service as the Edge browser. It can change or stop without warning.
 - **The server runs on your computer.** If you put it on the internet, it must use HTTPS, or browsers will not allow the microphone.
 - I tested it on Windows with Chrome. I have not tested macOS or Linux.
-
-## What is next
-
-- [x] Voice call in the browser, with a real-looking face
-- [x] Callbacks and campus visits, with read-back and visit hours
-- [x] Admin page with sign-in, summaries and transcripts
-- [x] Works on a phone
-- [ ] A box to type a message during the call
-- [ ] Hindi and Bengali
-- [ ] Faster answers by sending audio straight to the AI
-- [ ] Put it online
 
 ---
 
