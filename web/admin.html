@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admission desk: office view</title>
+<link rel="icon" type="image/svg+xml" href="/static/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/icons/icon-32.png">
+<link rel="alternate icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#17203a">
+<link rel="stylesheet" href="/static/theme.css">
+<style>
+  :root { --card: #FFFFFF; --card-line: #E1E5F5; --amber: #D98E04; --tint-1: rgba(45, 58, 155, .10); --tint-2: rgba(31, 138, 85, .12); --tint-3: rgba(124, 108, 240, .14); --tint-4: rgba(246, 184, 26, .22); }
+  @media (prefers-color-scheme: dark) { :root { --card: #1B2054; --card-line: #2C3375; --amber: #F6B81A; --tint-1: rgba(142, 160, 255, .16); --tint-2: rgba(94, 211, 148, .16); --tint-3: rgba(167, 150, 255, .18); --tint-4: rgba(246, 184, 26, .2); } }
+  [hidden] { display: none !important; }
+  a { color: inherit; text-decoration: none; }
+  .ico { display: inline-flex; width: 1.25em; height: 1.25em; flex: none; }
+  .ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+  .shell { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
+
+  /* the indigo rail */
+  .rail { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; padding: 22px 14px 0; color: #fff; overflow: hidden;
+          background: #17203A; border-right: 1px solid rgba(255, 255, 255, .06); }
+  .brand { display: flex; align-items: center; gap: 12px; padding: 2px 8px 22px; }
+  .mark { width: 40px; height: 40px; border-radius: 10px; background: rgba(255, 255, 255, .10); color: var(--yellow); display: grid; place-items: center; flex: none; }
+  .mark svg { width: 24px; height: 24px; }
+  .brand b { display: block; font: 800 1.08rem/1.15 var(--display); letter-spacing: -.01em; }
+  .brand small { display: block; color: rgba(255, 255, 255, .66); font-size: .8rem; line-height: 1.3; }
+  .nav { display: flex; flex-direction: column; gap: 4px; position: relative; z-index: 1; }
+  .nav a { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 12px; color: rgba(255, 255, 255, .8); font-weight: 600; transition: background .15s, color .15s; }
+  .nav a:hover { background: rgba(255, 255, 255, .09); color: #fff; }
+  .nav a[aria-current="page"] { background: rgba(255, 255, 255, .10); color: #fff; font-weight: 700; box-shadow: inset 3px 0 0 var(--yellow); }
+  .nav .n { margin-left: auto; min-width: 24px; padding: 1px 8px; text-align: center; border-radius: 999px; background: rgba(255, 255, 255, .12); color: rgba(255, 255, 255, .85); font-size: .8rem; font-weight: 700; }
+  .nav .n.hot { background: rgba(246, 184, 26, .9); color: #17203A; }
+  .nav a[aria-current="page"] .n { background: rgba(255, 255, 255, .18); color: #fff; }
+  .nav a[aria-current="page"] .n.hot { background: rgba(246, 184, 26, .9); color: #17203A; }
+  .nav .gap { height: 10px; }
+  .rail-foot { margin-top: auto; position: relative; z-index: 1; padding: 0 8px 12px; display: grid; gap: 4px; }
+  .rail-foot a { color: rgba(255, 255, 255, .86); font-weight: 600; display: inline-flex; gap: 8px; align-items: center; }
+  .rail-foot a:hover { color: #fff; }
+  .rail-foot span { color: rgba(255, 255, 255, .55); font-size: .8rem; }
+  .rail :focus-visible { outline-color: var(--yellow); }
+
+  /* top bar */
+  .main { padding: 22px 28px 64px; min-width: 0; }
+  .top { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+  .top .find { min-width: 0; }
+  .find { position: relative; flex: 1 1 auto; max-width: 520px; }
+  .find .ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-soft); width: 1.1em; height: 1.1em; }
+  .find input { width: 100%; padding: 11px 16px 11px 40px; border-radius: 999px; border: 1px solid var(--card-line); background: var(--card); color: var(--ink); font: inherit; }
+  .top .space { flex: 1; }
+  .round { position: relative; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--card-line); background: var(--card); display: grid; place-items: center; color: var(--ink); }
+  .round:hover { border-color: var(--accent); }
+  #signout { white-space: nowrap; flex: none; }
+  .round .dot { position: absolute; top: -4px; right: -4px; min-width: 20px; padding: 0 5px; border-radius: 999px; background: var(--red); color: #fff; font: 700 .72rem/20px var(--body); text-align: center; }
+  .btn { border: 1px solid var(--card-line); background: var(--card); border-radius: 999px; padding: 8px 16px; font-weight: 600; transition: background .15s, border-color .15s; display: inline-flex; align-items: center; gap: 8px; }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-ink); }
+  .btn.small { padding: 5px 12px; font-size: .88rem; }
+  .btn.quiet { border-color: transparent; background: transparent; color: var(--ink-soft); }
+  .btn.quiet:hover { color: var(--ink); background: var(--paper); }
+  .error { color: var(--red); font-weight: 600; margin: 0 0 12px; }
+  .error:empty { display: none; }
+
+  .welcome h1 { margin: 0 0 4px; font: 800 clamp(1.6rem, 3vw, 2.2rem)/1.15 var(--display); letter-spacing: -.02em; }
+  .welcome p { margin: 0 0 22px; color: var(--ink-soft); }
+
+  .card { background: var(--card); border: 1px solid var(--card-line); border-radius: 18px; padding: 20px 22px; min-width: 0; }
+  .card h2 { margin: 0; font: 700 1.08rem var(--display); }
+  .card .hd { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .more { color: var(--accent); font-weight: 600; display: inline-flex; gap: 6px; align-items: center; }
+    .note { color: var(--ink-soft); font-size: .9rem; margin: 0; }
+
+  /* four numbers */
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .stat { display: grid; gap: 2px; padding: 18px 20px; transition: border-color .15s; }
+  .stat:hover { border-color: var(--accent); }
+  .stat .tile { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; margin-bottom: 8px; }
+  .stat .tile .ico { width: 22px; height: 22px; }
+  .stat .lbl { color: var(--ink-soft); font-weight: 500; }
+  .stat .num { font: 800 2.15rem/1.1 var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .stat .sub { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: .85rem; color: var(--ink-soft); min-height: 1.4em; }
+  .up { color: var(--green); font-weight: 700; }
+  .down { color: var(--red); font-weight: 700; }
+  .wait { padding: 1px 9px; border-radius: 999px; background: var(--tint-4); color: var(--ink); font-weight: 700; }
+
+  .grid2 { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
+  .grid3 { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; }
+
+  /* call trends */
+  select.pick { border: 1px solid var(--card-line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 14px; font: 600 .9rem var(--body); }
+  .legend { display: flex; gap: 16px; color: var(--ink-soft); font-size: .88rem; flex-wrap: wrap; margin-bottom: 6px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+  .chart { position: relative; height: 232px; }
+  .chart svg { display: block; }
+  .chart .grid { stroke: var(--card-line); stroke-width: 1; }
+  .chart .axis { fill: var(--ink-soft); font: 500 12px var(--body); }
+  .chart .l1 { stroke: var(--accent); fill: none; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+  .chart .l2 { stroke: var(--amber); fill: none; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+  .chart .a1 { fill: var(--accent); opacity: .09; }
+  .chart .p1 { fill: var(--card); stroke: var(--accent); stroke-width: 2.4; }
+  .chart .p2 { fill: var(--card); stroke: var(--amber); stroke-width: 2.4; }
+  .chart .guide { stroke: var(--ink-soft); stroke-width: 1; stroke-dasharray: 3 4; opacity: .6; }
+  .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--paper); border-radius: 10px; padding: 8px 12px; font-size: .85rem; line-height: 1.45; box-shadow: 0 10px 26px -12px rgba(0, 0, 0, .5); white-space: nowrap; z-index: 2; }
+  .tip b { display: block; font-weight: 700; }
+
+  /* what callers ask about */
+  .seg { display: inline-flex; background: var(--paper); border-radius: 999px; padding: 3px; gap: 2px; }
+  .seg button { border: 0; background: transparent; border-radius: 999px; padding: 4px 12px; font: 600 .85rem var(--body); color: var(--ink-soft); }
+  .seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(27, 31, 75, .15); }
+  .donut { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 20px; align-items: center; }
+  .ringbox { position: relative; width: 160px; height: 160px; }
+  .ringbox svg { width: 160px; height: 160px; }
+  .ringbox .base { stroke: var(--card-line); }
+  .ringbox .mid { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; line-height: 1.15; }
+  .ringbox .mid b { font: 800 1.9rem var(--display); }
+  .ringbox .mid span { color: var(--ink-soft); font-size: .8rem; }
+  .keys { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+  .keys li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+  .keys i { width: 10px; height: 10px; border-radius: 50%; }
+  .keys span { overflow-wrap: anywhere; }
+  .keys b { font-variant-numeric: tabular-nums; }
+  .keys small { color: var(--ink-soft); margin-left: 6px; font-weight: 500; }
+
+  /* the assistant's summary */
+  .hear { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 20px; align-items: center; }
+  .face { width: 124px; aspect-ratio: 1; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px var(--yellow), 0 0 0 11px color-mix(in srgb, var(--yellow) 28%, transparent); position: relative; overflow: hidden; margin: 8px; }
+  .face #avatar { position: absolute; inset: 0; }
+  .face canvas, .face svg { width: 100%; height: 100%; display: block; }
+  .bubble { background: var(--paper); border-radius: 6px 18px 18px 18px; padding: 14px 18px; }
+  .bubble p { margin: 0; }
+  .bubble .hi { font: 700 1.02rem var(--display); margin-bottom: 4px; }
+  .hear .acts2 { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+
+  /* recent logs */
+  .logs { list-style: none; margin: 0; padding: 0; display: grid; }
+  .logs li { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--card-line); }
+  .logs li:last-child { border-bottom: 0; }
+  .logs .t { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; }
+  .logs .t .ico { width: 18px; height: 18px; }
+  .logs b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .logs small { color: var(--ink-soft); }
+  .logs .m { min-width: 0; }
+  .logs .m small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .next { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--card-line); }
+  .next h3 { margin: 0 0 6px; font: 700 .98rem var(--display); }
+  .stat .sub2 { color: var(--ink-soft); font-size: .85rem; }
+  .logs .r { text-align: right; display: grid; gap: 3px; justify-items: end; }
+  .pill { padding: 1px 10px; border-radius: 999px; font-size: .78rem; font-weight: 700; background: var(--paper); color: var(--ink-soft); }
+  .pill.pending { background: var(--tint-4); color: var(--ink); }
+  .pill.done { background: var(--tint-2); color: var(--green); }
+  .pill.cancelled { background: var(--paper); color: var(--ink-soft); }
+  .pill.saved { background: var(--tint-1); color: var(--accent); }
+
+  /* the lists */
+  .listhead { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+  .listhead h1 { margin: 0; font: 800 clamp(1.5rem, 3vw, 2rem)/1.15 var(--display); letter-spacing: -.02em; }
+  .listhead p { margin: 2px 0 0; color: var(--ink-soft); }
+  .chips[hidden] { display: none; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { border: 1px solid var(--card-line); background: var(--card); border-radius: 999px; padding: 6px 14px; color: var(--ink-soft); font-weight: 600; font-size: .9rem; }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .kind { display: inline-block; margin-right: 8px; padding: 1px 9px; border-radius: 999px; background: var(--paper); color: var(--ink-soft); font-size: .8rem; font-weight: 600; }
+  .ledger { list-style: none; margin: 0; padding: 0; }
+  .ledger > li:first-child { border-top: 0; }
+  .call { display: grid; grid-template-columns: 6px minmax(0, 1fr); gap: 4px 18px; padding: 16px 0; border-bottom: 1px solid var(--card-line); }
+  .call .bar { grid-row: 1 / 6; background: var(--accent); border-radius: 3px; }
+  .call .head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; color: var(--ink-soft); font-size: .9rem; }
+  .call .head b { color: var(--ink); font: 700 1.02rem var(--display); }
+  .call .sum { margin: 2px 0 0; max-width: 72ch; }
+  .call .end { margin: 2px 0 0; max-width: 72ch; font-weight: 600; }
+  .call .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+  .call .tags span { padding: 2px 10px; border-radius: 999px; background: var(--tint-2); color: var(--ink); font-size: .85rem; font-weight: 600; }
+  .call .open { justify-self: start; margin-top: 6px; background: none; border: 0; padding: 0; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .talk { margin: 8px 0 2px; padding: 12px 14px; border-radius: 12px; background: var(--paper); display: grid; gap: 6px; max-width: 72ch; }
+  .talk p { margin: 0; overflow-wrap: anywhere; }
+  .talk b { font-weight: 700; margin-right: 6px; }
+  .row { display: grid; grid-template-columns: 6px minmax(150px, 1.1fr) minmax(0, 1.4fr) 110px 200px; gap: 8px 18px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--card-line); position: relative; overflow: hidden;
+         transition: max-height .35s ease, opacity .3s ease, padding .35s ease; max-height: 140px; }
+  .row.leaving { max-height: 0; opacity: 0; padding-top: 0; padding-bottom: 0; border-bottom-width: 0; }
+  .bar { align-self: stretch; border-radius: 3px; background: var(--yellow-deep); }
+  .row[data-status="done"] .bar { background: var(--green); }
+  .row[data-status="cancelled"] .bar { background: var(--ink-soft); opacity: .5; }
+  .row[data-status="none"] .bar { background: var(--accent); opacity: .7; }
+  .row[data-status="cancelled"] .name, .row[data-status="done"] .name { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--card-line); }
+  .who { min-width: 0; }
+  .name { font: 700 1.05rem var(--display); overflow-wrap: anywhere; }
+  .phone { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .phone button { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
+  .phone button:hover { color: var(--ink); }
+  .what { min-width: 0; overflow-wrap: anywhere; }
+  .when { color: var(--ink-soft); font-size: .9rem; }
+  .today { color: var(--red); font-weight: 600; }
+  .acts { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+  .empty { padding: 36px 8px; color: var(--ink-soft); max-width: 46ch; }
+  .empty strong { display: block; color: var(--ink); font: 700 1.1rem var(--display); margin-bottom: 4px; }
+  .fresh { animation: fresh 1.8s ease-out; }
+  @keyframes fresh { 0% { background: color-mix(in srgb, var(--yellow) 55%, transparent); } 100% { background: transparent; } }
+
+  /* people: one card per caller */
+  .person { list-style: none; border-bottom: 1px solid var(--card-line); }
+  .person:last-child { border-bottom: 0; }
+  .phead { width: 100%; display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 4px; background: none; border: 0; text-align: left; color: inherit; }
+  .phead:hover .pname { color: var(--accent); }
+  .face2 { width: 46px; height: 46px; border-radius: 50%; background: var(--tint-1); color: var(--accent); display: grid; place-items: center; font: 800 1rem var(--display); }
+  .pname { font: 700 1.05rem var(--display); overflow-wrap: anywhere; }
+  .pmeta { color: var(--ink-soft); font-size: .9rem; display: flex; gap: 4px 12px; flex-wrap: wrap; align-items: center; }
+  .pmeta .kind { margin: 0; }
+  .pright { display: flex; gap: 12px; align-items: center; color: var(--ink-soft); font-size: .88rem; }
+  .chev { width: 1.2em; height: 1.2em; transition: transform .2s; }
+  .phead[aria-expanded="true"] .chev { transform: rotate(180deg); }
+  .tl { list-style: none; margin: 0 0 16px 22px; padding: 0; border-left: 2px solid var(--card-line); }
+  .tl li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; padding: 10px 0 10px 20px; position: relative; align-items: center; }
+  .tl li::before { content: ""; position: absolute; left: -7px; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: var(--card-line); border: 2px solid var(--card); }
+  .tl li[data-status="pending"]::before { background: var(--yellow-deep); }
+  .tl li[data-status="done"]::before { background: var(--green); }
+  .tl li[data-status="none"]::before { background: var(--accent); }
+  .tl b { font-weight: 600; overflow-wrap: anywhere; }
+  .tl small { display: block; color: var(--ink-soft); }
+  .tl .acts { justify-content: flex-end; align-items: center; }
+  @media (max-width: 640px) { .tl { margin-left: 12px; } .tl li { grid-template-columns: 1fr; } .tl .acts { justify-content: flex-start; } .pright .when2 { display: none; } }
+  .toasts { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px; align-items: center; z-index: 10; }
+  .toast { background: var(--ink); color: var(--paper); padding: 10px 14px 10px 18px; border-radius: 999px; display: flex; align-items: center; gap: 12px; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .5); animation: pop .22s ease-out; }
+  .toast button { background: transparent; border: 1px solid currentColor; color: inherit; border-radius: 999px; padding: 3px 12px; font-weight: 600; }
+  @keyframes pop { from { transform: translateY(10px); opacity: 0; } }
+
+  @media (max-width: 1180px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid2, .grid3 { grid-template-columns: 1fr; } }
+  .burger { display: none; }
+  @media (max-width: 900px) {
+    .shell { display: block; }
+    .rail { position: sticky; top: 0; z-index: 20; height: auto; padding: 10px 12px 8px; gap: 0; }
+  .burger { display: inline-flex; position: absolute; top: 9px; right: 12px; width: 44px; height: 44px; align-items: center; justify-content: center; border: 1px solid rgba(255, 255, 255, .22); border-radius: 12px; background: rgba(255, 255, 255, .08); color: #fff; cursor: pointer; }
+  .burger:hover { background: rgba(255, 255, 255, .16); }
+  .burger svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+  .burger path { transition: transform .2s, opacity .2s; transform-origin: 12px 12px; }
+  .rail.open .b1 { transform: translateY(5px) rotate(45deg); }
+  .rail.open .b2 { opacity: 0; }
+  .rail.open .b3 { transform: translateY(-5px) rotate(-45deg); }
+  .brand { padding: 0 60px 0 4px; min-height: 46px; }
+  .nav, .rail-foot { display: none; }
+  .rail.open { max-height: 100vh; max-height: 100dvh; overflow-y: auto; padding-bottom: 14px; }
+  .rail.open .nav { display: flex; flex-direction: column; gap: 4px; padding: 10px 0 6px; }
+  .rail.open .nav a { white-space: normal; padding: 13px 14px; font-size: 1.02rem; }
+  .rail.open .nav .gap { display: none; }
+  .rail.open .rail-foot { display: grid; margin-top: 8px; }
+  .rail.open .rail-foot a { padding: 12px 0; }
+    .main { padding: 18px 16px 56px; }
+  }
+  @media (max-width: 640px) {
+    .stats { gap: 10px; }
+    .stat { padding: 14px; }
+    .stat .num { font-size: 1.7rem; }
+    .donut { grid-template-columns: 1fr; justify-items: center; }
+    .keys { justify-self: stretch; }
+    .hear { grid-template-columns: 1fr; justify-items: center; text-align: left; }
+    .card { padding: 16px; }
+    .row { grid-template-columns: 6px minmax(0, 1fr) auto; max-height: 220px; }
+    .what { grid-column: 2 / -1; }
+    .when { grid-column: 2; }
+    .acts { grid-column: 3; grid-row: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail" id="railmenu">
+    <button class="burger" id="burger" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="railmenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b1" d="M4 7h16"/><path class="b2" d="M4 12h16"/><path class="b3" d="M4 17h16"/></svg></button>
+    <a class="brand" href="#/dashboard" aria-label="Dashboard">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 10v4M9 6v12M13 9v6M17 4v16M21 10v4" transform="translate(-1 0)"/></svg></span>
+      <span><b>Techno Main</b><small>Salt Lake admissions</small></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#/dashboard" data-view="dashboard"><span class="ico" data-i="home"></span>Dashboard</a>
+      <span class="gap"></span>
+      <a href="#/callbacks" data-view="callbacks"><span class="ico" data-i="callback"></span>Callbacks<span class="n" id="n-callbacks">0</span></a>
+      <a href="#/visits" data-view="visits"><span class="ico" data-i="calendar"></span>Campus visits<span class="n" id="n-visits">0</span></a>
+      <a href="#/inquiries" data-view="inquiries"><span class="ico" data-i="user"></span>Inquiries<span class="n" id="n-inquiries">0</span></a>
+      <a href="#/people" data-view="people"><span class="ico" data-i="users"></span>People<span class="n" id="n-people">0</span></a>
+      <a href="#/calls" data-view="calls"><span class="ico" data-i="mic"></span>Calls<span class="n" id="n-calls">0</span></a>
+      <a href="#/history" data-view="history"><span class="ico" data-i="clock"></span>Full history<span class="n" id="n-history">0</span></a>
+    </nav>
+    <div class="rail-foot">
+      <a href="/"><span class="ico" data-i="speaker"></span>Open the voice agent</a>
+      <span id="updated"></span>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <label class="find"><span class="ico" data-i="search"></span><input id="search" type="search" placeholder="Search by name, number or topic" aria-label="Search everything"></label>
+      <span class="space"></span>
+      <button class="round" id="refresh" title="Refresh now" aria-label="Refresh now"><span class="ico" data-i="refresh"></span></button>
+      <button class="btn" id="signout" type="button">Sign out</button>
+      <a class="round" id="bell" href="#/callbacks" title="No new notifications" aria-label="No new notifications"><span class="ico" data-i="bell"></span><span class="dot" id="bellDot" hidden>0</span></a>
+    </header>
+    <p class="error" id="error" role="alert"></p>
+
+    <section id="v-dashboard">
+      <div class="welcome">
+        <h1 id="greeting">Good day, Admin.</h1>
+        <p>Here is what is happening with your voice agent today.</p>
+      </div>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="hd"><h2>Call trends</h2>
+            <select class="pick" id="range" aria-label="Time range"><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="30">Last 30 days</option></select>
+          </div>
+          <div class="legend"><span><i style="background:var(--accent)"></i>Calls taken</span><span><i style="background:var(--amber)"></i>Callers who shared details</span></div>
+          <div class="chart" id="chart"></div>
+        </div>
+        <div class="card">
+          <div class="hd"><h2>What callers ask about</h2>
+            <div class="seg" role="group" aria-label="Topic view"><button id="topicCourses" aria-pressed="true">Courses</button><button id="topicReasons" aria-pressed="false">Callback reasons</button></div>
+          </div>
+          <div class="donut"><div class="ringbox" id="ring"></div><ul class="keys" id="keys"></ul></div>
+          <p class="note" id="topicNote" style="margin-top:14px"></p>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div class="card">
+          <div class="hd"><h2>Today's summary</h2></div>
+          <div class="hear">
+            <div class="face"><div id="avatar"></div></div>
+            <div>
+              <div class="bubble"><p class="hi" id="hi"></p><p id="summary">Loading what came in…</p></div>
+              <div class="acts2"><button class="btn primary" id="hear"><span class="ico" data-i="speaker"></span><span id="hearLabel">Hear the summary</span></button><a class="btn" href="#/callbacks">Open callbacks</a></div>
+            </div>
+          </div>
+          <div class="next"><h3>Waiting for you</h3><ul class="logs" id="nextList"></ul></div>
+        </div>
+        <div class="card">
+          <div class="hd"><h2>Recent activity</h2><a class="more" href="#/history">View all <span class="ico" data-i="arrow"></span></a></div>
+          <ul class="logs" id="logs"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="v-list" hidden>
+      <div class="listhead">
+        <div><h1 id="listTitle"></h1><p id="listNote"></p></div>
+        <div class="chips" id="chips">
+          <button class="chip" data-f="pending" aria-pressed="true">Waiting</button>
+          <button class="chip" data-f="done" aria-pressed="false">Done</button>
+          <button class="chip" data-f="cancelled" aria-pressed="false">Cancelled</button>
+          <button class="chip" data-f="all" aria-pressed="false">All</button>
+        </div>
+      </div>
+      <div class="card"><ul class="ledger" id="ledger"></ul></div>
+    </section>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="/static/avatar.js"></script>
+<script src="/static/real_avatar.js"></script>
+<script src="/static/photo_avatar.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const avatar = new AvatarHost($("avatar"), { view: "face" });
+window.__avatar = avatar;
+
+let data = { callbacks: [], visits: [], inquiries: [], calls: [] };
+let who = "Admin";                 // the first name of the person who signed in
+let view = "dashboard", tab = "callbacks", filter = "pending", query = "";
+let topicMode = "courses", rangeDays = 7;
+let knownCallbackIds = null;
+let firstLoad = true;
+
+// ---------- icons (small line drawings, no outside files) ----------
+
+const ICONS = {
+  home: '<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+  phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+  callback: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/><path d="M15 3a6 6 0 0 1 6 6M15 7a2 2 0 0 1 2 2"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>',
+  user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  mic: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/>',
+  search: '<circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/>',
+  refresh: '<path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/>',
+  arrow: '<path d="M5 12h14M12 5l7 7-7 7"/>',
+  speaker: '<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',
+  users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+  chevron: '<path d="M6 9l6 6 6-6"/>',
+  stop: '<rect x="6" y="6" width="12" height="12" rx="2"/>',
+};
+function icon(name) { const s = el("span", "ico"); s.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`; return s; }
+function fillIcons() { document.querySelectorAll("[data-i]").forEach(n => { n.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[n.dataset.i]}</svg>`; }); }
+
+// ---------- small helpers ----------
+
+const parseLocal = text => new Date(text);                       // the server stores local time without a zone
+const startOfDay = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+function dayDiff(date) { return Math.round((startOfDay(date) - startOfDay(new Date())) / 86400000); }
+function timeText(hhmm) {
+  const [h, m] = hhmm.split(":").map(Number);
+  return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`;
+}
+function ago(text) {
+  const then = parseLocal(text), minutes = Math.round((Date.now() - then) / 60000);
+  if (minutes < 1) return "Just now";
+  if (minutes < 60) return `${minutes} min ago`;
+  if (minutes < 60 * 24 && dayDiff(then) === 0) return `${Math.round(minutes / 60)} h ago`;
+  const d = dayDiff(then);
+  if (d === -1) return "Yesterday";
+  return then.toLocaleDateString(undefined, { day: "numeric", month: "short" });
+}
+// "2 h ago" and "Just now" read well after a word if the first letter is small, but "Nov 19" must stay as it is
+function lc(t) { return /^[A-Z][a-z]{2} \d/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1); }
+function visitText(row) {
+  const day = new Date(row.visit_date + "T00:00:00"), d = dayDiff(day);
+  const label = d === 0 ? "Today" : d === 1 ? "Tomorrow" : day.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
+  return { label: `${label}, ${timeText(row.visit_time)}`, today: d === 0 };
+}
+function prettyPhone(p) { return p.length === 10 ? p.slice(0, 5) + " " + p.slice(5) : p; }
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+function duration(seconds) {
+  const m = Math.floor(seconds / 60), r = seconds % 60;
+  return m ? `${m} min ${r ? r + " s" : ""}`.trim() : `${r} s`;
+}
+
+function toast(message, actionLabel, action) {
+  const t = el("div", "toast"); t.appendChild(el("span", "", message));
+  const remove = () => { if (t.parentNode) t.remove(); };
+  if (actionLabel) { const b = el("button", "", actionLabel); b.addEventListener("click", () => { remove(); action(); }); t.appendChild(b); }
+  $("toasts").appendChild(t);
+  setTimeout(remove, 6000);
+}
+
+// ---------- the summary she gives ----------
+
+function buildSummary() {
+  const waiting = data.callbacks.filter(r => r.status === "pending");
+  const visits = data.visits.filter(r => r.status === "pending" && dayDiff(new Date(r.visit_date + "T00:00:00")) >= 0)
+    .sort((a, b) => (a.visit_date + a.visit_time).localeCompare(b.visit_date + b.visit_time));
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? "Good morning." : hour < 17 ? "Good afternoon." : "Good evening.";
+  const parts = [];
+  if (waiting.length) parts.push(`${waiting.length} ${waiting.length === 1 ? "callback is" : "callbacks are"} waiting for you`);
+  if (visits.length) {
+    const next = visits[0], v = visitText(next);
+    parts.push(`${visits.length} campus ${visits.length === 1 ? "visit is" : "visits are"} coming up, the next is ${next.name} ${v.label.toLowerCase().replace(", ", " at ")}`);
+  }
+  const text = parts.length ? parts.join(", and ") + "." : "Nothing is waiting right now. New requests will appear here as callers make them.";
+  return { greeting, text, waiting: waiting.length, visits: visits.length };
+}
+
+function renderSummary() {
+  const s = buildSummary();
+  $("greeting").textContent = s.greeting.replace(".", ", " + who + ".");
+  $("hi").textContent = s.waiting + s.visits > 0 ? `${s.waiting + s.visits} to follow up` : "All clear";
+  $("summary").textContent = s.text;
+  warmVoice();
+}
+
+// As soon as the summary is on screen the server starts making her voice for it, so "Hear the summary" starts at once.
+let warmed = "";
+function warmVoice() {
+  const s = buildSummary(), text = `${s.greeting} ${s.text}`;
+  if (text === warmed) return;
+  warmed = text;
+  for (const sentence of text.split(/(?<=[.!?])\s+/).filter(Boolean))
+    fetch("/api/admin/speak", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: sentence }) }).catch(() => {});
+}
+let hearing = false, audioContext = null, analyser = null, speakToken = 0, sources = [];
+function setHearButton(on) {
+  $("hearLabel").textContent = on ? "Stop" : "Hear the summary";
+  const holder = $("hear").querySelector(".ico"); holder.dataset.i = on ? "stop" : "speaker";
+  holder.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[holder.dataset.i]}</svg>`;
+}
+function stopHearing() {
+  hearing = false; speakToken++;
+  for (const x of sources) { try { x.onended = null; x.stop(); } catch (e) {} } sources = [];
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  avatar.talkLikeSpeech(false); avatar.setState("idle"); setHearButton(false);
+}
+function trimSilence(buffer) {                          // cut the quiet start and end that speech files carry
+  const data = buffer.getChannelData(0), limit = 0.012, pad = Math.round(buffer.sampleRate * 0.02);
+  let a = 0, z = data.length - 1;
+  while (a < z && Math.abs(data[a]) < limit) a++;
+  while (z > a && Math.abs(data[z]) < limit) z--;
+  return { from: Math.max(0, a - pad) / buffer.sampleRate, to: Math.min(data.length, z + pad) / buffer.sampleRate };
+}
+
+// The browser's own voice is often a man's, so we ask the server for the same woman's voice the callers hear.
+// Only if that fails do we use the browser voice, and then we pick a woman's voice from the ones it has.
+const WOMAN = /neerja|heera|zira|samantha|susan|hazel|karen|moira|tessa|veena|aria|jenny|female|woman|google uk english female|google us english/i;
+function womanVoice() {
+  const voices = speechSynthesis.getVoices();
+  const english = voices.filter(v => /^en/i.test(v.lang));
+  return english.find(v => /en-IN/i.test(v.lang) && WOMAN.test(v.name)) || english.find(v => WOMAN.test(v.name)) || english.find(v => /en-IN/i.test(v.lang)) || english[0] || null;
+}
+function speakWithBrowser(text, token) {
+  if (!("speechSynthesis" in window)) { toast("This browser cannot read aloud."); stopHearing(); return; }
+  const u = new SpeechSynthesisUtterance(text);
+  const v = womanVoice(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-IN";
+  u.pitch = 1.05;
+  u.onboundary = () => avatar.pulse(0.8);
+  u.onend = u.onerror = () => { if (token === speakToken) stopHearing(); };
+  avatar.talkLikeSpeech(true);
+  speechSynthesis.speak(u);
+}
+async function hearSummary() {
+  if (hearing) { stopHearing(); return; }
+  const s = buildSummary(), text = `${s.greeting} ${s.text}`, token = ++speakToken;
+  hearing = true; setHearButton(true); avatar.setState("speaking");
+  try {
+    if (!audioContext) {
+      audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      analyser = audioContext.createAnalyser(); analyser.fftSize = 1024; analyser.smoothingTimeConstant = 0.2;
+      analyser.connect(audioContext.destination); avatar.attachAnalyser(analyser);
+    }
+    if (audioContext.state === "suspended") await audioContext.resume();
+    // one short request per sentence, all at once: the first sentence starts quickly and the rest are ready before they are needed
+    const sentences = text.split(/(?<=[.!?])\s+/).filter(Boolean);
+    const requests = sentences.map(sentence => fetch("/api/admin/speak", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: sentence }) })
+      .then(r => { if (!r.ok) throw new Error("voice " + r.status); return r.arrayBuffer(); })
+      .then(bytes => audioContext.decodeAudioData(bytes)));
+    requests.forEach(r => r.catch(() => {}));
+    let nextTime = 0, last = null;
+    for (const request of requests) {
+      const buffer = await request;                       // in order, as each one is ready
+      if (token !== speakToken) return;
+      const { from, to } = trimSilence(buffer);
+      const source = audioContext.createBufferSource();
+      source.buffer = buffer; source.connect(analyser);
+      const start = Math.max(audioContext.currentTime + 0.04, nextTime);
+      source.start(start, from, Math.max(0.05, to - from));
+      nextTime = start + (to - from) + 0.06;
+      sources.push(source);
+      last = new Promise(resolve => { source.onended = resolve; });
+    }
+    await last;
+    if (token === speakToken) stopHearing();
+  } catch (error) {
+    if (token === speakToken) { toast("The woman's voice could not be made right now (check the internet). Using the browser voice."); speakWithBrowser(text, token); }
+  }
+}
+if ("speechSynthesis" in window) speechSynthesis.getVoices();      // some browsers load their voice list lazily
+window.addEventListener("beforeunload", () => { if ("speechSynthesis" in window) speechSynthesis.cancel(); });
+
+// ---------- the lists ----------
+
+function matches(row, q) {
+  if (!q) return true;
+  return Object.values(row).some(v => String(v).toLowerCase().includes(q));
+}
+
+// Every callback, campus visit, inquiry and call ever recorded in one list, newest first. Finished and cancelled ones stay here for good.
+function historyRows() {
+  const tag = (list, name) => list.map(r => Object.assign({}, r, { _tab: name, _src: r }));
+  return [...tag(data.callbacks, "callbacks"), ...tag(data.visits, "visits"), ...tag(data.inquiries, "inquiries"), ...tag(data.calls, "calls")]
+    .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+}
+function tabRows() {
+  if (tab === "inquiries") return data.inquiries;
+  if (tab === "calls") return data.calls;
+  const all = tab === "history" ? historyRows() : data[tab];
+  if (filter === "all") return all;
+  return all.filter(r => r.status === filter);          // inquiries have no status, so they appear under "All" only
+}
+
+const TITLES = {
+  people: ["People", "Everything each caller has asked for, in one place. Callers are matched by phone number."],
+  callbacks: ["Callbacks", "People who asked the college to call them back."],
+  visits: ["Campus visits", "Visits that callers have booked."],
+  inquiries: ["Inquiries", "Callers who shared their name and course."],
+  calls: ["Calls", "A short summary and the full conversation of every call."],
+  history: ["Full history", "Every callback, visit, inquiry and call, including finished ones."],
+};
+
+function render() {
+  if (view === "dashboard") return;
+  $("chips").hidden = false;
+  if (tab === "people") { renderPeople(); return; }
+  const rows = tabRows().filter(r => matches(r, query.toLowerCase()));
+  $("chips").hidden = tab === "inquiries" || tab === "calls";
+  const list = $("ledger"); list.textContent = "";
+  if (!rows.length) {
+    const li = el("li", "empty");
+    const messages = {
+      callbacks: ["No callbacks here.", "When a caller asks for one, it appears in this list."],
+      visits: ["No campus visits here.", "When a caller books a visit, it appears in this list."],
+      inquiries: ["No inquiries here.", "Names and courses appear once a caller shares their details."],
+      calls: ["No calls recorded yet.", "After each call, a short summary and conclusion will appear here."],
+      history: ["Nothing here yet.", "Every callback, campus visit and inquiry will be listed here, including finished ones."],
+    }[tab];
+    li.append(el("strong", "", query ? "Nothing matches your search." : messages[0]), query ? "Try a different name, number or word." : messages[1]);
+    list.appendChild(li); return;
+  }
+  for (const row of rows) list.appendChild((row._tab || tab) === "calls" ? buildCallRow(row) : buildRow(row));
+}
+
+function buildRow(row) {
+  const t = row._tab || tab;          // in the full history every row remembers which list it came from
+  const li = el("li", "row"); li.dataset.status = row.status || "none";
+  if (t === "callbacks" && !firstLoad && knownCallbackIds && !knownCallbackIds.has(row.id)) li.classList.add("fresh");
+  li.appendChild(el("span", "bar"));
+  const who = el("div", "who"); who.appendChild(el("div", "name", row.name));
+  const phone = el("div", "phone"); const copy = el("button", "", prettyPhone(row.phone));
+  copy.title = "Copy this number";
+  copy.addEventListener("click", () => { navigator.clipboard?.writeText(row.phone).then(() => toast("Number copied: " + prettyPhone(row.phone)), () => toast("Could not copy. Select the number instead.")); });
+  phone.appendChild(copy); who.appendChild(phone); li.appendChild(who);
+
+  const what = el("div", "what"), when = el("div", "when");
+  if (tab === "history") what.appendChild(el("span", "kind", { callbacks: "Callback", visits: "Campus visit", inquiries: "Inquiry" }[t]));
+  const text = el("span", "");
+  if (t === "callbacks") { text.textContent = row.reason; when.textContent = ago(row.created_at); }
+  else if (t === "visits") { const v = visitText(row); text.textContent = v.label; if (v.today) what.classList.add("today"); when.textContent = "Requested " + lc(ago(row.created_at)); }
+  else { text.textContent = row.course; when.textContent = ago(row.created_at); }
+  what.appendChild(text);
+  li.append(what, when);
+
+  const acts = el("div", "acts");
+  if (t !== "inquiries") {
+    if (row.status === "pending") {
+      acts.append(actionButton("Mark done", "primary", () => change(row, "done", li)), actionButton("Cancel", "quiet", () => change(row, "cancelled", li)));
+    } else acts.append(actionButton("Reopen", "", () => change(row, "pending", li)));
+  }
+  li.appendChild(acts);
+  return li;
+}
+function actionButton(label, kind, onClick) { const b = el("button", "btn small " + kind, label); b.addEventListener("click", onClick); return b; }
+
+function buildCallRow(row) {
+  const li = el("li", "call"); li.appendChild(el("span", "bar"));
+  const box = el("div", "");
+  const head = el("div", "head");
+  if (tab === "history") head.appendChild(el("span", "kind", "Call"));
+  head.append(el("b", "", "Call " + lc(ago(row.created_at))), el("span", "", `${duration(row.seconds)}, ${row.turns} thing${row.turns === 1 ? "" : "s"} said by the caller`));
+  box.appendChild(head);
+  box.appendChild(el("p", "sum", row.summary));
+  box.appendChild(el("p", "end", row.conclusion));
+  if (row.outcomes && row.outcomes.length) { const tags = el("div", "tags"); for (const o of row.outcomes) tags.appendChild(el("span", "", o)); box.appendChild(tags); }
+  const open = el("button", "open", "Show the conversation"); open.type = "button";
+  let talk = null;
+  open.addEventListener("click", async () => {
+    if (talk) { talk.remove(); talk = null; open.textContent = "Show the conversation"; return; }
+    open.textContent = "Loading…";
+    try {
+      const response = await fetch(`/api/admin/calls/${row.id}`);
+      if (!response.ok) throw new Error("status " + response.status);
+      const { transcript } = await response.json();
+      talk = el("div", "talk");
+      for (const line of transcript) { const p = el("p", ""); p.append(el("b", "", line.who + ":"), line.text); talk.appendChild(p); }
+      box.insertBefore(talk, open); open.textContent = "Hide the conversation";
+    } catch (e) { open.textContent = "Show the conversation"; toast("Could not load the conversation."); }
+  });
+  box.appendChild(open); li.appendChild(box);
+  return li;
+}
+
+async function post(kind, id, status) {
+  const response = await fetch(`/api/admin/${kind}/${id}/status`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status }) });
+  if (!response.ok) throw new Error("status " + response.status);
+}
+
+async function change(row, status, li) {
+  const kind = row._tab || tab, previous = row.status;
+  const verb = { done: "Marked done", cancelled: "Cancelled", pending: "Reopened" }[status];
+  try { await post(kind, row.id, status); } catch (e) { $("error").textContent = "Could not change the status. Please try again."; return; }
+  $("error").textContent = "";
+  row.status = status; (row._src || row).status = status;
+  if (tab !== "people" && filter !== "all" && status !== filter) { li.classList.add("leaving"); await new Promise(r => setTimeout(r, 330)); }
+  renderAll();
+  toast(`${verb}: ${row.name}`, "Undo", async () => {
+    try { await post(kind, row.id, previous); row.status = previous; (row._src || row).status = previous; renderAll(); } catch (e) { $("error").textContent = "Could not undo."; }
+  });
+}
+
+// The bell counts only what arrived since the admin last looked. It remembers the newest callback and visit it has shown.
+const seen = { callbacks: null, visits: null };
+let loaded = false;                       // nothing about "new" is decided until the first data has arrived
+try { const saved = JSON.parse(localStorage.getItem("adminSeen") || "null"); if (saved) { seen.callbacks = saved.callbacks; seen.visits = saved.visits; } } catch (e) {}
+const newestId = list => list.reduce((m, r) => Math.max(m, r.id), 0);
+function markSeen(which) {
+  if (!loaded) return;
+  if (!which || which === "callbacks") seen.callbacks = newestId(data.callbacks);
+  if (!which || which === "visits") seen.visits = newestId(data.visits);
+  try { localStorage.setItem("adminSeen", JSON.stringify(seen)); } catch (e) {}
+}
+function renderBell() {
+  if (!loaded) return;
+  if (seen.callbacks === null || seen.visits === null) markSeen();                    // the very first time everything counts as already seen
+  if (newestId(data.callbacks) < seen.callbacks || newestId(data.visits) < seen.visits) markSeen();   // the database was emptied: start again
+  const newCallbacks = data.callbacks.filter(r => r.id > seen.callbacks).length, newVisits = data.visits.filter(r => r.id > seen.visits).length, total = newCallbacks + newVisits;
+  $("bellDot").hidden = total === 0; $("bellDot").textContent = total > 99 ? "99+" : total;
+  $("bell").href = newCallbacks === 0 && newVisits > 0 ? "#/visits" : "#/callbacks";
+  const label = total === 0 ? "No new notifications" : `${total} new ${total === 1 ? "request" : "requests"}`;
+  $("bell").title = label; $("bell").setAttribute("aria-label", label);
+}
+function renderCounts() {
+  $("n-people").textContent = peopleList().length;
+  const waiting = k => data[k].filter(r => r.status === "pending").length;
+  for (const k of ["callbacks", "visits"]) { const n = waiting(k); $("n-" + k).textContent = n; $("n-" + k).classList.toggle("hot", n > 0); }
+  $("n-inquiries").textContent = data.inquiries.length;
+  $("n-calls").textContent = data.calls.length;
+  $("n-history").textContent = data.callbacks.length + data.visits.length + data.inquiries.length + data.calls.length;
+  renderBell();
+}
+
+// ---------- the dashboard ----------
+
+// ---------- people: callers grouped by phone number ----------
+
+const phoneKey = p => String(p || "").replace(/\D/g, "").slice(-10);          // 98365 44416, +91 9836544416 and 09836544416 are one number
+function peopleList() {
+  const map = new Map();
+  const add = (kind, row) => {
+    const key = phoneKey(row.phone) || "name:" + row.name.trim().toLowerCase();
+    let person = map.get(key); if (!person) { person = { key, items: [] }; map.set(key, person); }
+    person.items.push({ kind, row: Object.assign({}, row, { _tab: kind, _src: row }) });
+  };
+  data.inquiries.forEach(r => add("inquiries", r)); data.callbacks.forEach(r => add("callbacks", r)); data.visits.forEach(r => add("visits", r));
+  const list = [...map.values()];
+  for (const person of list) {
+    person.items.sort((a, b) => String(b.row.created_at).localeCompare(String(a.row.created_at)));
+    const newest = person.items[0].row;
+    person.name = newest.name; person.phone = newest.phone; person.latest = newest.created_at;
+    person.otherNames = [...new Set(person.items.map(i => i.row.name.trim()))].filter(n => n.toLowerCase() !== person.name.trim().toLowerCase());
+    person.courses = [...new Set(person.items.filter(i => i.kind === "inquiries").map(i => i.row.course.trim()))];
+    person.waiting = person.items.filter(i => i.kind !== "inquiries" && i.row.status === "pending").length;
+  }
+  return list.sort((a, b) => (b.waiting > 0) - (a.waiting > 0) || String(b.latest).localeCompare(String(a.latest)));      // people who need a follow-up first
+}
+
+const openPeople = new Set();                                      // which cards are open, kept while the list redraws
+function renderPeople() {
+  const q = query.toLowerCase();
+  let list = peopleList();
+  if (filter === "pending") list = list.filter(p => p.waiting > 0);
+  list = list.filter(p => matches({ name: p.name, phone: p.phone, others: p.otherNames, courses: p.courses, what: p.items.map(i => i.row.reason || i.row.course || "") }, q));
+  const box = $("ledger"); box.textContent = "";
+  if (!list.length) {
+    const li = el("li", "empty");
+    li.append(el("strong", "", q ? "Nobody matches your search." : filter === "pending" ? "Nobody needs a follow-up." : "No callers yet."),
+      q ? "Try a different name, number or word." : filter === "pending" ? "Choose Everyone to see all callers." : "People appear here once a caller shares their details.");
+    box.appendChild(li); return;
+  }
+  for (const person of list) box.appendChild(buildPerson(person, q && list.length <= 3));
+}
+
+function buildPerson(person, forceOpen) {
+  const li = el("li", "person"), open = forceOpen || openPeople.has(person.key);
+  const head = el("button", "phead"); head.type = "button"; head.setAttribute("aria-expanded", open);
+  const initials = person.name.trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase() || "?";
+  const mid = el("div", ""), meta = el("div", "pmeta");
+  mid.appendChild(el("div", "pname", person.name));
+  meta.appendChild(el("span", "", prettyPhone(person.phone)));
+  for (const c of person.courses.slice(0, 3)) meta.appendChild(el("span", "kind", c));
+  if (person.otherNames.length) meta.appendChild(el("span", "", "Also gave: " + person.otherNames.join(", ")));
+  mid.appendChild(meta);
+  const right = el("div", "pright");
+  if (person.waiting) right.appendChild(el("span", "pill pending", `${person.waiting} waiting`));
+  right.appendChild(el("span", "when2", ago(person.latest)));
+  const chev = icon("chevron"); chev.classList.add("chev"); right.appendChild(chev);
+  head.append(el("span", "face2", initials), mid, right);
+  li.appendChild(head);
+  const timeline = el("ul", "tl"); timeline.hidden = !open;
+  for (const { kind, row } of person.items) timeline.appendChild(buildTimelineItem(kind, row));
+  li.appendChild(timeline);
+  head.addEventListener("click", () => {
+    const now = timeline.hidden; timeline.hidden = !now; head.setAttribute("aria-expanded", now);
+    if (now) openPeople.add(person.key); else openPeople.delete(person.key);
+  });
+  return li;
+}
+
+function buildTimelineItem(kind, row) {
+  const li = el("li", ""); li.dataset.status = row.status || "none";
+  const what = el("div", "");
+  if (kind === "callbacks") what.append(el("b", "", "Asked for a callback: " + row.reason));
+  else if (kind === "visits") { const v = visitText(row); what.append(el("b", "", "Campus visit: " + v.label)); if (v.today) what.firstChild.classList.add("today"); }
+  else what.append(el("b", "", "Shared details, interested in " + row.course));
+  what.appendChild(el("small", "", ago(row.created_at)));
+  const acts = el("div", "acts");
+  if (kind === "inquiries") acts.appendChild(el("span", "pill saved", "Saved"));
+  else {
+    acts.appendChild(el("span", "pill " + row.status, { pending: "Waiting", done: "Done", cancelled: "Cancelled" }[row.status] || row.status));
+    if (row.status === "pending") acts.append(actionButton("Mark done", "primary", () => change(row, "done", li)), actionButton("Cancel", "quiet", () => change(row, "cancelled", li)));
+    else acts.appendChild(actionButton("Reopen", "", () => change(row, "pending", li)));
+  }
+  li.append(what, acts);
+  return li;
+}
+
+// How many of these happened in the last 7 days, and in the 7 days before that.
+function weekPair(list) {
+  let cur = 0, prev = 0;
+  for (const r of list) { const d = dayDiff(parseLocal(r.created_at)); if (d >= -6 && d <= 0) cur++; else if (d >= -13 && d < -6) prev++; }
+  return { cur, prev };
+}
+
+function renderStats() {
+  const cards = [
+    { href: "#/calls", label: "Calls taken", n: data.calls.length, list: data.calls, icon: "phone", tint: "--tint-1", color: "var(--accent)" },
+    { href: "#/inquiries", label: "Details saved", n: data.inquiries.length, list: data.inquiries, icon: "check", tint: "--tint-2", color: "var(--green)" },
+    { href: "#/visits", label: "Campus visits", n: data.visits.length, list: data.visits, icon: "calendar", tint: "--tint-3", color: "var(--accent)", waiting: data.visits.filter(r => r.status === "pending").length },
+    { href: "#/callbacks", label: "Callbacks", n: data.callbacks.length, list: data.callbacks, icon: "callback", tint: "--tint-4", color: "var(--ink)", waiting: data.callbacks.filter(r => r.status === "pending").length },
+  ];
+  const box = $("stats"); box.textContent = "";
+  for (const c of cards) {
+    const a = el("a", "card stat"); a.href = c.href;
+    const tile = el("span", "tile"); tile.style.background = `var(${c.tint})`; tile.style.color = c.color; tile.appendChild(icon(c.icon));
+    const sub = el("div", "sub"), { cur, prev } = weekPair(c.list);
+    if (cur === 0 && prev === 0) sub.appendChild(el("span", "", "None in the last 2 weeks"));
+    else {
+      const diff = cur - prev;
+      sub.appendChild(el("span", diff > 0 ? "up" : diff < 0 ? "down" : "", diff > 0 ? `↑ ${diff} vs last week` : diff < 0 ? `↓ ${-diff} vs last week` : "Same as last week"));
+    }
+    const sub2 = el("div", "sub2"); sub2.textContent = cur ? `${cur} in the last 7 days` : "\u00a0";
+    if (c.waiting) sub.appendChild(el("span", "wait", `${c.waiting} waiting`));
+    a.append(tile, el("span", "lbl", c.label), el("span", "num", String(c.n)), sub, sub2);
+    box.appendChild(a);
+  }
+}
+
+function niceStep(max) { const raw = Math.max(1, max) / 4; const p = Math.pow(10, Math.floor(Math.log10(raw))); for (const m of [1, 2, 5, 10]) if (m * p >= raw) return m * p; return 10 * p; }
+
+function trendSeries(days) {
+  const out = [...Array(days)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - (days - 1 - i)); return { d: startOfDay(d), calls: 0, people: 0 }; });
+  const bump = (list, key) => { for (const r of list) { const diff = dayDiff(parseLocal(r.created_at)); if (diff >= -(days - 1) && diff <= 0) out[diff + days - 1][key]++; } };
+  bump(data.calls, "calls"); bump(data.inquiries, "people");
+  return out;
+}
+
+function drawTrend() {
+  const box = $("chart"), width = box.clientWidth;
+  if (!width) return;                                    // the dashboard is hidden: draw when it is shown again
+  const days = trendSeries(rangeDays), n = days.length, H = 232;
+  const left = 34, right = 14, top = 14, bottom = 30, w = width - left - right, h = H - top - bottom;
+  const peak = Math.max(1, ...days.map(x => Math.max(x.calls, x.people)));
+  const step = niceStep(Math.max(4, peak)), ymax = step * 4;
+  const X = i => left + (n === 1 ? w / 2 : i * w / (n - 1)), Y = v => top + h - v / ymax * h;
+  let svg = `<svg width="${width}" height="${H}" viewBox="0 0 ${width} ${H}" role="img" aria-label="Calls and callers who shared details over the last ${rangeDays} days">`;
+  for (let k = 0; k <= 4; k++) { const v = k * step, y = Y(v); svg += `<line class="grid" x1="${left}" x2="${width - right}" y1="${y}" y2="${y}"/><text class="axis" x="${left - 8}" y="${y + 4}" text-anchor="end">${v}</text>`; }
+  const every = n <= 7 ? 1 : n <= 14 ? 2 : 5;
+  days.forEach((x, i) => {
+    if ((n - 1 - i) % every !== 0) return;
+    const label = n <= 7 ? x.d.toLocaleDateString(undefined, { weekday: "short" }) : x.d.toLocaleDateString(undefined, { day: "numeric", month: "short" });
+    svg += `<text class="axis" x="${X(i)}" y="${H - 8}" text-anchor="middle">${label}</text>`;
+  });
+  const line = key => days.map((x, i) => `${i ? "L" : "M"}${X(i).toFixed(1)} ${Y(x[key]).toFixed(1)}`).join(" ");
+  svg += `<path class="a1" d="${line("calls")} L${X(n - 1)} ${Y(0)} L${X(0)} ${Y(0)} Z"/>`;
+  svg += `<path class="l2" d="${line("people")}"/><path class="l1" d="${line("calls")}"/>`;
+  if (n <= 14) days.forEach((x, i) => { svg += `<circle class="p2" cx="${X(i)}" cy="${Y(x.people)}" r="3.6"/><circle class="p1" cx="${X(i)}" cy="${Y(x.calls)}" r="3.6"/>`; });
+  svg += `<line class="guide" id="guide" x1="0" x2="0" y1="${top}" y2="${top + h}" visibility="hidden"/><rect id="hit" x="${left}" y="${top}" width="${w}" height="${h + 6}" fill="transparent"/></svg>`;
+  box.innerHTML = svg;
+  const tip = el("div", "tip"); tip.hidden = true; box.appendChild(tip);
+  const guide = box.querySelector("#guide"), hit = box.querySelector("#hit");
+  const show = event => {
+    const rect = hit.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.round((event.clientX - rect.left) / (w / Math.max(1, n - 1)))));
+    const x = days[i]; guide.setAttribute("x1", X(i)); guide.setAttribute("x2", X(i)); guide.setAttribute("visibility", "visible");
+    tip.textContent = ""; tip.append(el("b", "", x.d.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "short" })), `${x.calls} ${x.calls === 1 ? "call" : "calls"}, ${x.people} shared details`);
+    tip.hidden = false;
+    const tw = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(width - tw, X(i) - tw / 2)) + "px"; tip.style.top = "0px";
+  };
+  hit.addEventListener("pointermove", show); hit.addEventListener("pointerdown", show);
+  hit.addEventListener("pointerleave", () => { tip.hidden = true; guide.setAttribute("visibility", "hidden"); });
+}
+
+const DONUT_COLORS = ["#2D3A9B", "#7C6CF0", "#F6B81A", "#19A7A0", "#E4708A", "#8A93BD"];
+const REASONS = [
+  ["Fees", /fee|cost|tuition|payment|price/i], ["Eligibility", /eligib|criteria|qualif|cut.?off|marks|percent/i],
+  ["Placements", /placement|package|salary|job|recruit/i], ["Hostel", /hostel|accommodation|mess|stay/i],
+  ["Scholarship", /scholar|waiver|financial aid/i], ["Admission process", /admission|apply|application|deadline|date|document|form|seat|process/i],
+];
+function topicItems() {
+  const counts = new Map();
+  const add = (label, key) => { const k = key || label.toLowerCase(); const c = counts.get(k) || { label, n: 0 }; c.n++; counts.set(k, c); };
+  if (topicMode === "courses") for (const r of data.inquiries) add(r.course.trim());
+  else for (const r of data.callbacks) { const hit = REASONS.find(([, re]) => re.test(r.reason)); add(hit ? hit[0] : "Other"); }
+  const sorted = [...counts.values()].sort((a, b) => b.n - a.n);
+  const top = sorted.slice(0, 5), rest = sorted.slice(5).reduce((s, x) => s + x.n, 0);
+  if (rest) top.push({ label: "Other", n: rest });
+  return top;
+}
+function renderTopics() {
+  const items = topicItems(), total = items.reduce((s, x) => s + x.n, 0), R = 62, C = 2 * Math.PI * R;
+  let off = 0, parts = `<circle class="base" cx="80" cy="80" r="${R}" fill="none" stroke-width="22"/>`;
+  items.forEach((x, i) => {
+    const len = x.n / total * C, gap = items.length > 1 ? 3 : 0, dash = Math.max(0.5, len - gap);
+    parts += `<circle cx="80" cy="80" r="${R}" fill="none" stroke="${DONUT_COLORS[i % DONUT_COLORS.length]}" stroke-width="22" stroke-dasharray="${dash.toFixed(2)} ${(C - dash).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 80 80)"/>`;
+    off += len;
+  });
+  const ring = $("ring"); ring.innerHTML = `<svg viewBox="0 0 160 160" role="img" aria-label="Share of ${topicMode === "courses" ? "inquiries by course" : "callbacks by reason"}">${parts}</svg>`;
+  const mid = el("div", "mid"); mid.append(el("b", "", String(total)), el("span", "", topicMode === "courses" ? (total === 1 ? "inquiry" : "inquiries") : (total === 1 ? "callback" : "callbacks")));
+  ring.appendChild(mid);
+  const keys = $("keys"); keys.textContent = "";
+  items.forEach((x, i) => {
+    const li = el("li", ""), dot = el("i"); dot.style.background = DONUT_COLORS[i % DONUT_COLORS.length];
+    const pct = Math.round(x.n / total * 100), b = el("b", "", String(x.n)); b.appendChild(el("small", "", pct + "%"));
+    li.append(dot, el("span", "", x.label), b); keys.appendChild(li);
+  });
+  $("topicNote").textContent = total ? (topicMode === "courses" ? "From the course each caller named when they shared their details." : "Grouped by the words callers used when they asked for a callback.") : (topicMode === "courses" ? "Courses appear here once callers share their details." : "Reasons appear here once callers ask for a callback.");
+}
+
+function renderLogs() {
+  const box = $("logs"); box.textContent = "";
+  const rows = historyRows().slice(0, 6);
+  if (!rows.length) { box.appendChild(el("li", "note", "Calls, callbacks and visits will be listed here as they come in.")); return; }
+  const kinds = {
+    callbacks: ["callback", "--tint-4", "var(--ink)", r => "Callback: " + r.reason, r => r.name],
+    visits: ["calendar", "--tint-3", "var(--accent)", r => "Campus visit: " + visitText(r).label, r => r.name],
+    inquiries: ["user", "--tint-2", "var(--green)", r => r.course + " inquiry", r => r.name],
+    calls: ["mic", "--tint-1", "var(--accent)", r => "Call, " + duration(r.seconds), r => r.conclusion],
+  };
+  for (const r of rows) {
+    const [ic, tint, color, title, sub] = kinds[r._tab];
+    const li = el("li", ""), tile = el("span", "t"); tile.style.background = `var(${tint})`; tile.style.color = color; tile.appendChild(icon(ic));
+    const mid = el("div", "m"); mid.append(el("b", "", title(r)), el("small", "", sub(r)));
+    const right = el("div", "r"); right.appendChild(el("small", "", ago(r.created_at)));
+    const status = r.status || (r._tab === "calls" ? "recorded" : "saved");
+    right.appendChild(el("span", "pill " + (r.status || "saved"), { pending: "Waiting", done: "Done", cancelled: "Cancelled", saved: "Saved", recorded: "Recorded" }[status]));
+    li.append(tile, mid, right); box.appendChild(li);
+  }
+}
+
+function renderNext() {
+  const box = $("nextList"); box.textContent = "";
+  const visits = data.visits.filter(r => r.status === "pending" && dayDiff(new Date(r.visit_date + "T00:00:00")) >= 0)
+    .sort((a, b) => (a.visit_date + a.visit_time).localeCompare(b.visit_date + b.visit_time)).slice(0, 2);
+  const calls = data.callbacks.filter(r => r.status === "pending").sort((a, b) => String(a.created_at).localeCompare(String(b.created_at))).slice(0, 3);   // the ones waiting longest first
+  if (!visits.length && !calls.length) { box.appendChild(el("li", "note", "Nothing is waiting. New requests will appear here.")); return; }
+  const item = (ic, tint, color, title, sub, when, onWhere) => {
+    const li = el("li", ""), tile = el("span", "t"); tile.style.background = `var(${tint})`; tile.style.color = color; tile.appendChild(icon(ic));
+    const mid = el("div", "m"); mid.append(el("b", "", title), el("small", "", sub));
+    const right = el("div", "r"); right.appendChild(el("small", "", when));
+    li.append(tile, mid, right); box.appendChild(li);
+  };
+  for (const r of visits) { const v = visitText(r); item("calendar", "--tint-3", "var(--accent)", r.name, "Campus visit: " + v.label, v.today ? "Today" : "Booked " + lc(ago(r.created_at))); }
+  for (const r of calls) item("callback", "--tint-4", "var(--ink)", r.name, r.reason, "Asked " + lc(ago(r.created_at)));
+}
+function renderDash() { renderStats(); drawTrend(); renderTopics(); renderLogs(); renderNext(); }
+function renderAll() { render(); renderCounts(); renderSummary(); renderDash(); }
+
+// ---------- moving between pages ----------
+
+const VIEWS = ["dashboard", "callbacks", "visits", "inquiries", "people", "calls", "history"];
+function syncChips() { document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === filter)); }
+function route() {
+  let name = location.hash.replace(/^#\/?/, "") || "dashboard";
+  if (!VIEWS.includes(name)) name = "dashboard";
+  view = name;
+  document.querySelectorAll(".nav a").forEach(a => a.dataset.view === name ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  $("v-dashboard").hidden = name !== "dashboard";
+  $("v-list").hidden = name === "dashboard";
+  if (name === "dashboard") { renderDash(); return; }
+  if (name === "callbacks" || name === "visits") { markSeen(name); renderBell(); }
+  tab = name; filter = name === "callbacks" || name === "visits" || name === "people" ? "pending" : "all"; syncChips();
+  const chips = [...document.querySelectorAll(".chip")];                       // in People the filters mean something different
+  chips.forEach((c, i) => { c.textContent = (name === "people" ? ["Needs follow-up", "", "", "Everyone"] : ["Waiting", "Done", "Cancelled", "All"])[i] || c.textContent; c.hidden = name === "people" && (i === 1 || i === 2); });
+  $("listTitle").textContent = TITLES[name][0]; $("listNote").textContent = TITLES[name][1];
+  render(); window.scrollTo(0, 0);
+}
+
+// ---------- loading ----------
+
+async function load() {
+  try {
+    const response = await fetch("/api/admin/data");
+    if (response.status === 401) { location.href = "/admin/login"; return; }          // the sign-in has run out
+    if (!response.ok) throw new Error("Server error " + response.status);
+    const incoming = await response.json();
+    const ids = new Set(incoming.callbacks.map(r => r.id));
+    const brandNew = knownCallbackIds ? incoming.callbacks.filter(r => !knownCallbackIds.has(r.id)) : [];
+    incoming.calls = incoming.calls || [];
+    data = incoming; loaded = true;
+    if (view === "callbacks" || view === "visits") markSeen(view);       // what is on the screen has been seen
+    renderAll();
+    knownCallbackIds = ids; firstLoad = false;
+    if (brandNew.length) {
+      toast(`New callback request from ${brandNew[0].name}`);
+      avatar.setState("listening"); setTimeout(() => { if (!hearing) avatar.setState("idle"); }, 2500);
+    }
+    $("error").textContent = "";
+    $("updated").textContent = "Updated " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  } catch (e) { $("error").textContent = e.message || "Could not load the data."; }
+}
+
+for (const c of document.querySelectorAll(".chip")) c.addEventListener("click", () => { filter = c.dataset.f; syncChips(); render(); });
+$("search").addEventListener("input", e => {
+  query = e.target.value.trim();
+  if (query && view === "dashboard") { location.hash = "#/history"; return; }     // searching looks through everything
+  render();
+});
+$("range").addEventListener("change", e => { rangeDays = Number(e.target.value); drawTrend(); });
+for (const [id, mode] of [["topicCourses", "courses"], ["topicReasons", "reasons"]])
+  $(id).addEventListener("click", () => { topicMode = mode; $("topicCourses").setAttribute("aria-pressed", mode === "courses"); $("topicReasons").setAttribute("aria-pressed", mode === "reasons"); renderTopics(); });
+$("refresh").addEventListener("click", load);
+$("signout").addEventListener("click", async () => { try { await fetch("/api/admin/logout", { method: "POST" }); } catch (e) {} location.href = "/admin/login"; });
+$("bell").addEventListener("click", () => { markSeen(); renderBell(); });
+$("hear").addEventListener("click", hearSummary);
+window.addEventListener("hashchange", route);
+(function menu() {
+  const rail = document.querySelector(".rail"), btn = document.getElementById("burger");
+  if (!rail || !btn) return;
+  function set(open) { rail.classList.toggle("open", open); btn.setAttribute("aria-expanded", String(open)); btn.setAttribute("aria-label", open ? "Close the menu" : "Open the menu"); }
+  btn.addEventListener("click", () => set(!rail.classList.contains("open")));
+  rail.addEventListener("click", e => { if (e.target.closest(".nav a, .rail-foot a, .brand")) set(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
+  window.addEventListener("hashchange", () => set(false));
+  window.matchMedia("(min-width: 901px)").addEventListener("change", e => { if (e.matches) set(false); });
+})();
+
+new ResizeObserver(() => drawTrend()).observe($("chart"));
+fillIcons();
+route();
+async function loadWho() {
+  try {
+    const response = await fetch("/api/admin/me");
+    if (response.ok) { const mine = await response.json(); who = (mine.name || "Admin").split(" ")[0]; $("signout").title = "Signed in as " + mine.name; }
+  } catch (e) { /* the greeting just stays 'Admin' */ }
+  if (loaded) renderSummary();
+}
+loadWho();
+load();
+setInterval(load, 15000);
+</script>
+</body>
+</html>

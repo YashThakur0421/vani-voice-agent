@@ -1,0 +1,8 @@
+requests==2.34.2
+python-dotenv==1.2.4
+edge-tts==7.4.2
+numpy==2.5.5
+fastapi==0.167.0
+uvicorn==0.56.0
+websockets==15.0.1
+psycopg[binary]==3.2.9

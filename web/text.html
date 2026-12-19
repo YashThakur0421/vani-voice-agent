@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admission Assistant</title>
+<link rel="icon" type="image/svg+xml" href="/static/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/icons/icon-32.png">
+<link rel="alternate icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#17203a">
+<style>
+  :root { --bg:#f6f7f9; --card:#ffffff; --text:#1c2430; --muted:#6b7686; --line:#dfe3e8; --brand:#1f5eff; --agent:#eef2ff; --student:#e9f7ef; --error:#b42318; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#10151c; --card:#171e27; --text:#e8edf3; --muted:#98a3b3; --line:#2a3441; --brand:#6d9bff; --agent:#1d2a4a; --student:#173326; --error:#ff8a80; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+  h1 { font-size: 1.25rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 16px; font-size: .9rem; }
+  #log { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px; min-height:320px; max-height:60vh; overflow-y:auto; display:flex; flex-direction:column; gap:8px; }
+  .msg { padding:8px 12px; border-radius:10px; max-width:85%; white-space:pre-wrap; }
+  .agent { background:var(--agent); align-self:flex-start; }
+  .student { background:var(--student); align-self:flex-end; }
+  .note { color:var(--muted); font-size:.85rem; align-self:center; }
+  .error { color:var(--error); font-size:.9rem; align-self:center; }
+  form { display:flex; gap:8px; margin-top:12px; }
+  input { flex:1; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--text); font:inherit; }
+  button { padding:10px 16px; border:0; border-radius:10px; background:var(--brand); color:#fff; font:inherit; cursor:pointer; }
+  button:disabled, input:disabled { opacity:.5; cursor:not-allowed; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Admission Assistant</h1>
+  <p class="sub">Techno Main Salt Lake &middot; text test page (voice comes next)</p>
+  <div id="log" aria-live="polite"></div>
+  <form id="form">
+    <input id="text" autocomplete="off" maxlength="500" placeholder="Type your message" aria-label="Your message" disabled>
+    <button id="send" disabled>Send</button>
+  </form>
+</main>
+<script>
+  const log = document.getElementById("log");
+  const form = document.getElementById("form");
+  const input = document.getElementById("text");
+  const send = document.getElementById("send");
+  let sessionId = null;
+
+  function add(kind, text) {
+    const div = document.createElement("div");
+    div.className = kind === "agent" || kind === "student" ? "msg " + kind : kind;
+    div.textContent = text;            // textContent, never innerHTML: the text is untrusted
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function setBusy(busy) { input.disabled = busy; send.disabled = busy; if (!busy) input.focus(); }
+
+  async function post(url, body) {
+    const response = await fetch(url, { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body || {}) });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Something went wrong. Please try again.");
+    return data;
+  }
+
+  async function begin() {
+    try {
+      const data = await post("/api/start");
+      sessionId = data.session_id;
+      add("agent", data.greeting);
+      setBusy(false);
+    } catch (error) {
+      add("error", error.message);
+    }
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const text = input.value.trim();
+    if (!text || !sessionId) return;
+    input.value = "";
+    add("student", text);
+    setBusy(true);
+    try {
+      const data = await post("/api/chat", { session_id: sessionId, text });
+      add("agent", data.reply);
+      if (data.ended) { add("note", "The call has ended."); return; }
+    } catch (error) {
+      add("error", error.message);
+    }
+    setBusy(false);
+  });
+
+  begin();
+</script>
+</body>
+</html>

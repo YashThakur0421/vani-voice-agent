@@ -1,0 +1,165 @@
+
+{
+  "college_name": "Techno Main Salt Lake",
+  "data_last_checked": "2026-12-10",
+  "established_year": 2001,
+  "affiliation": "Maulana Abul Kalam Azad University of Technology (MAKAUT)",
+  "approval": "All India Council for Technical Education (AICTE)",
+  "website": "https://www.technomainsaltlake.ticollege.ac.in/",
+
+  "programs": [
+    {
+      "name": "B.Tech in Computer Science and Engineering",
+      "duration_years": "4 year",
+      "fee_per_year_rupees": null,
+      "eligibility": null
+    },
+    {
+      "name": "B.Tech in Computer Science and Engineering - AI",
+      "duration_years": "4 year",
+      "fee_per_year_rupees": null,
+      "eligibility": null
+    },
+    {
+      "name": "B.Tech in Computer Science and Engineering - Data Science",
+      "duration_years": "4 year",
+      "fee_per_year_rupees": null,
+      "eligibility": null
+    },
+    {
+      "name": "B.Tech in Electronics Communication and Engineering",
+      "duration_years": "4 year",
+      "fee_per_year_rupees": null,
+      "eligibility": null
+    },
+    {
+      "name": "B.Tech in Information Technology",
+      "duration_years": "4 year",
+      "fee_per_year_rupees": null,
+      "eligibility": null
+    },
+    {
+      "name": "B.Tech in Electrical Engineering",
+      "duration_years": "4 year",
+      "fee_per_year_rupees": null,
+      "eligibility": null
+    },
+    {
+      "name": "B.Tech in Civil Engineering",
+      "duration_years": "4 year",
+      "fee_per_year_rupees": null,
+      "eligibility": null
+    },
+    {
+      "name": "B.Tech in Mechanical Engineering",
+      "duration_years": "4 year",
+      "fee_per_year_rupees": null,
+      "eligibility": null
+    },
+    {
+      "name": "B.Tech in Electronics and Instrumentation Engineering",
+      "duration_years": "4 year",
+      "fee_per_year_rupees": null,
+      "eligibility": null
+    },
+    {
+      "name": "B.Tech in Agriculture Engineering",
+      "duration_years": "4 year",
+      "fee_per_year_rupees": null,
+      "eligibility": null
+    },
+    {
+      "name": "B.Tech in Food Technology",
+      "duration_years": "4 year",
+      "fee_per_year_rupees": null,
+      "eligibility": null
+    },
+    {
+      "name": "M.Tech in Computer Science and Engineering",
+      "duration_years": "2 year",
+      "fee_per_year_rupees": null,
+      "eligibility": null
+    },
+    {
+      "name": "Bachelor of Computer Applications (BCA)",
+      "duration_years": "4 year",
+      "fee_per_year_rupees": null,
+      "eligibility": null
+    },
+    {
+      "name": "Master of Computer Applications (MCA)",
+      "duration_years": "2 year",
+      "fee_per_year_rupees": null,
+      "eligibility": null
+    }
+  ],
+
+  "facilities": {
+    "hostel": true,
+    "library": true,
+    "laboratories": true,
+    "smart_classrooms": true,
+    "anti_ragging_cell": true,
+    "cctv_surveillance": true,
+    "sports": [
+      "Table Tennis",
+      "Badminton",
+      "Cricket"
+    ],
+    "cultural_festival": "Anakhronos"
+  },
+
+  "location": {
+    "address": "EM-4/1, Sector V, Salt Lake, Kolkata, West Bengal - 700091"
+  },
+
+  "office": {
+    "hours": null,
+    "contact_person": null,
+    "phone": [
+      "+91 9836544416",
+      "+91 9836544417",
+      "+91 9836544418",
+      "+91 9836544419",
+      "033-23575683",
+      "033-23575684",
+      "033-23575686"
+    ],
+    "whatsapp": [
+      "+91 8335061253",
+      "+91 9836544419"
+    ],
+    "email": [
+      "admission@ticollege.ac.in",
+      "info@ticollege.ac.in",
+      "principal@ticollege.ac.in"
+    ]
+  },
+
+  "placement": {
+    "placement_cell": true,
+    "placement_portal": "http://www.tigplacement.com/",
+    "companies_displayed_on_website": [
+      "Microsoft",
+      "Amazon",
+      "Deloitte",
+      "Google",
+      "Bosch",
+      "TCS",
+      "IBM",
+      "Wipro",
+      "Capgemini",
+      "Accenture",
+      "Paytm",
+      "Blue Star",
+      "Larsen and Toubro",
+      "Honeywell",
+      "ITC Infotech"
+    ],
+    "placement_statistics": null,
+    "average_package_rupees": null,
+    "highest_package_rupees": null
+  },
+
+  "visit_slots": []
+}

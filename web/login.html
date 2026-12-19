@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin sign in: Techno Main Salt Lake</title>
+<link rel="icon" type="image/svg+xml" href="/static/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/icons/icon-32.png">
+<link rel="alternate icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#17203a">
+<link rel="stylesheet" href="/static/theme.css">
+<style>
+  [hidden] { display: none !important; }
+  .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); min-height: 100vh; min-height: 100dvh; }
+
+  .side { background: #17203A; color: #fff; display: flex; flex-direction: column; justify-content: center; padding: 48px clamp(28px, 5vw, 72px); position: relative; overflow: hidden; }
+  .side .mark { width: 64px; height: 64px; border-radius: 16px; background: rgba(255, 255, 255, .10); color: var(--yellow); display: grid; place-items: center; margin-bottom: 28px; }
+  .side .mark svg { width: 38px; height: 38px; }
+  .side h1 { margin: 0 0 6px; font: 800 clamp(1.8rem, 3.2vw, 2.6rem)/1.1 var(--display); letter-spacing: -.02em; }
+  .side .name { margin: 0 0 18px; color: rgba(255, 255, 255, .72); font-weight: 600; }
+  .side p.about { margin: 0; max-width: 38ch; color: rgba(255, 255, 255, .72); }
+  .side .bars { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; display: flex; align-items: flex-end; gap: 6px; padding: 0 clamp(28px, 5vw, 72px) 28px; opacity: .22; pointer-events: none; }
+  .side .bars i { flex: 1; max-width: 8px; border-radius: 4px 4px 0 0; background: #fff; height: var(--h); }
+
+  .formside { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-items: center; padding: 32px 20px; background: var(--paper); min-width: 0; }
+  .box { width: 100%; max-width: 440px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 32px 30px 26px; }
+  .tag { display: inline-block; padding: 3px 12px; border-radius: 999px; background: rgba(246, 184, 26, .22); color: var(--ink); font-size: .82rem; font-weight: 700; }
+  .box h2 { margin: 12px 0 4px; font: 800 1.7rem/1.2 var(--display); letter-spacing: -.02em; }
+  .box .lead { margin: 0 0 22px; color: var(--ink-soft); }
+  label.field { display: block; margin-bottom: 16px; font-weight: 600; }
+  .input { display: flex; align-items: center; margin-top: 6px; border: 1px solid var(--line); background: var(--paper); border-radius: 12px; transition: border-color .15s, box-shadow .15s; }
+  .input:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+  .input input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: 500 1rem var(--body); padding: 12px 14px; outline: none; }
+  .input button { border: 0; background: transparent; color: var(--accent); font: 600 .9rem var(--body); padding: 0 14px; }
+  .remember { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; color: var(--ink-soft); font-weight: 500; }
+  .remember input { width: 18px; height: 18px; accent-color: var(--accent); }
+  .error { min-height: 1.5em; margin: 0 0 10px; color: var(--red); font-weight: 600; }
+  .go { width: 100%; border: 0; border-radius: 12px; padding: 14px; font: 700 1.05rem var(--display); background: var(--accent); color: var(--on-ink); transition: opacity .15s; }
+  .go:disabled { opacity: .6; cursor: default; }
+  .foot { margin: 18px 0 0; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--ink-soft); font-size: .9rem; }
+  .foot a { color: var(--accent); font-weight: 600; }
+  .foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (max-width: 800px) {
+    .split { grid-template-columns: 1fr; }
+    .side { padding: 22px 24px; flex-direction: row; align-items: center; gap: 16px; }
+    .side .mark { width: 46px; height: 46px; margin: 0; border-radius: 12px; flex: none; }
+    .side .mark svg { width: 28px; height: 28px; }
+    .side h1 { font-size: 1.3rem; margin: 0; }
+    .side .name { margin: 0; font-size: .9rem; }
+    .side p.about, .side .bars { display: none; }
+    .formside { align-items: start; padding-top: 24px; }
+    .box { padding: 24px 20px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="split">
+  <aside class="side">
+    <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></svg></span>
+    <div>
+      <h1>Admission desk</h1>
+      <p class="name">Techno Main Salt Lake</p>
+      <p class="about">See the callbacks, campus visits and calls that your voice assistant has collected, and follow up on them.</p>
+    </div>
+    <div class="bars" aria-hidden="true" id="bars"></div>
+  </aside>
+
+  <main class="formside">
+    <form class="box" id="form" autocomplete="on">
+      <span class="tag">Staff only</span>
+      <h2>Admin sign in</h2>
+      <p class="lead">Type your name and the admin password to open the admission desk. The page will greet you by name.</p>
+
+      <label class="field">Your name
+        <span class="input"><input id="user" name="username" type="text" autocomplete="username" autocapitalize="words" spellcheck="false" placeholder="Your name or user name" required autofocus></span>
+      </label>
+      <label class="field">Password
+        <span class="input"><input id="pass" name="password" type="password" autocomplete="current-password" required><button type="button" id="show" aria-label="Show the password">Show</button></span>
+      </label>
+      <label class="remember"><input type="checkbox" id="remember">Remember this device for 30 days</label>
+
+      <p class="error" id="error" role="alert"></p>
+      <button class="go" id="go" type="submit">Sign in</button>
+
+      <p class="foot"><span>Forgot the password? Ask whoever runs this server.</span><a href="/">Back to the assistant</a></p>
+    </form>
+  </main>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+
+{ const bars = $("bars"); for (let i = 0; i < 36; i++) { const b = document.createElement("i"); b.style.setProperty("--h", (18 + Math.abs(Math.sin(i * 0.7) * 60 + Math.sin(i * 0.23) * 30)).toFixed(0) + "px"); bars.appendChild(b); } }
+
+$("show").addEventListener("click", () => {
+  const hidden = $("pass").type === "password";
+  $("pass").type = hidden ? "text" : "password";
+  $("show").textContent = hidden ? "Hide" : "Show";
+  $("show").setAttribute("aria-label", hidden ? "Hide the password" : "Show the password");
+});
+
+$("form").addEventListener("submit", async event => {
+  event.preventDefault();
+  $("error").textContent = "";
+  $("go").disabled = true; $("go").textContent = "Signing in…";
+  try {
+    const response = await fetch("/api/admin/login", {
+      method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin",
+      body: JSON.stringify({ username: $("user").value, password: $("pass").value, remember: $("remember").checked }),
+    });
+    if (response.ok) { location.href = "/admin"; return; }
+    let message = "Could not sign in. Please try again.";
+    try { const body = await response.json(); if (typeof body.detail === "string") message = body.detail; } catch (e) {}
+    $("error").textContent = message;
+    $("pass").value = ""; $("pass").focus();
+  } catch (e) {
+    $("error").textContent = "Cannot reach the server. Check that it is running, then try again.";
+  }
+  $("go").disabled = false; $("go").textContent = "Sign in";
+});
+</script>
+</body>
+</html>

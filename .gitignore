@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+*.db
+data/chroma/
+.vscode/
+*.wav
+*.onnx
+*.onnx.json
+voices/data/*.mp3
+
+*.zip
+data/*.mp3

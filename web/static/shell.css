@@ -1,0 +1,52 @@
+/* The shared frame of the new design: a plain navy sidebar and a light content area. Used by the voice page; the admin page has the same look. */
+:root { --card: #FFFFFF; --card-line: #E1E5F5; --amber: #D98E04; --rail: #17203A; }
+@media (prefers-color-scheme: dark) { :root { --card: #1B2054; --card-line: #2C3375; --amber: #F6B81A; } }
+[hidden] { display: none !important; }
+a { color: inherit; text-decoration: none; }
+.ico { display: inline-flex; width: 1.25em; height: 1.25em; flex: none; }
+.ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+.shell { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; }
+.rail { position: sticky; top: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; padding: 22px 14px 14px; color: #fff; background: var(--rail); border-right: 1px solid rgba(255, 255, 255, .06); overflow: hidden; }
+.brand { display: flex; align-items: center; gap: 12px; padding: 2px 8px 22px; }
+.mark { width: 40px; height: 40px; border-radius: 10px; background: rgba(255, 255, 255, .10); color: var(--yellow); display: grid; place-items: center; flex: none; }
+.mark svg { width: 24px; height: 24px; }
+.brand b { display: block; font: 800 1.08rem/1.15 var(--display); letter-spacing: -.01em; }
+.brand small { display: block; color: rgba(255, 255, 255, .66); font-size: .8rem; line-height: 1.3; }
+.nav { display: flex; flex-direction: column; gap: 4px; }
+.nav a { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 12px; color: rgba(255, 255, 255, .8); font-weight: 600; transition: background .15s, color .15s; }
+.nav a:hover { background: rgba(255, 255, 255, .09); color: #fff; }
+.nav a[aria-current="page"] { background: rgba(255, 255, 255, .10); color: #fff; font-weight: 700; box-shadow: inset 3px 0 0 var(--yellow); }
+.nav .live { margin-left: auto; width: 9px; height: 9px; border-radius: 50%; background: #3DDC97; animation: beat 1.4s infinite; }
+@keyframes beat { 50% { transform: scale(1.5); opacity: .55; } }
+.rail-foot { margin-top: auto; padding: 14px 8px 0; border-top: 1px solid rgba(255, 255, 255, .10); display: grid; gap: 4px; }
+.rail-foot a { display: inline-flex; gap: 10px; align-items: center; color: rgba(255, 255, 255, .86); font-weight: 600; padding: 6px 0; }
+.rail-foot a:hover { color: #fff; }
+.rail-foot span { color: rgba(255, 255, 255, .55); font-size: .8rem; }
+.rail :focus-visible { outline-color: var(--yellow); }
+
+.main { min-width: 0; }
+.card { background: var(--card); border: 1px solid var(--card-line); border-radius: 18px; padding: 20px 22px; min-width: 0; }
+.btn { border: 1px solid var(--card-line); background: var(--card); border-radius: 999px; padding: 8px 16px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; transition: border-color .15s; }
+.btn:hover { border-color: var(--accent); }
+
+.burger { display: none; }
+@media (max-width: 900px) {
+  .shell { display: block; }
+  .rail { position: sticky; top: 0; z-index: 20; height: auto; padding: 10px 12px 8px; gap: 0; }
+  .burger { display: inline-flex; position: absolute; top: 9px; right: 12px; width: 44px; height: 44px; align-items: center; justify-content: center; border: 1px solid rgba(255, 255, 255, .22); border-radius: 12px; background: rgba(255, 255, 255, .08); color: #fff; cursor: pointer; }
+  .burger:hover { background: rgba(255, 255, 255, .16); }
+  .burger svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+  .burger path { transition: transform .2s, opacity .2s; transform-origin: 12px 12px; }
+  .rail.open .b1 { transform: translateY(5px) rotate(45deg); }
+  .rail.open .b2 { opacity: 0; }
+  .rail.open .b3 { transform: translateY(-5px) rotate(-45deg); }
+  .brand { padding: 0 60px 0 4px; min-height: 46px; }
+  .nav, .rail-foot { display: none; }
+  .rail.open { max-height: 100vh; max-height: 100dvh; overflow-y: auto; padding-bottom: 14px; }
+  .rail.open .nav { display: flex; flex-direction: column; gap: 4px; padding: 10px 0 6px; }
+  .rail.open .nav a { white-space: normal; padding: 13px 14px; font-size: 1.02rem; }
+  .rail.open .nav .gap { display: none; }
+  .rail.open .rail-foot { display: grid; margin-top: 8px; }
+  .rail.open .rail-foot a { padding: 12px 0; }
+}

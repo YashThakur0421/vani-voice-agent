@@ -1,0 +1,40 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap");
+
+:root {
+  --ink: #1B1F4B;
+  --ink-soft: #5B6490;
+  --paper: #E9ECFA;
+  --surface: #F7F8FE;
+  --line: #D3D8F0;
+  --yellow: #F6B81A;
+  --yellow-deep: #E0A410;
+  --red: #D6334A;
+  --green: #1F8A55;
+  --on-yellow: #1B1F4B;
+  --on-ink: #FFFFFF;
+  --accent: #2D3A9B;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Figtree", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #EEF0FF;
+    --ink-soft: #A3ACD6;
+    --paper: #131740;
+    --surface: #1B2054;
+    --line: #2C3375;
+    --yellow: #F6B81A;
+    --yellow-deep: #E0A410;
+    --red: #FF6F84;
+    --green: #5ED394;
+    --on-yellow: #1B1F4B;
+    --on-ink: #131740;
+    --accent: #8EA0FF;
+  }
+}
+* { box-sizing: border-box; }
+html { color-scheme: light dark; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 var(--body); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001s !important; transition-duration: .001s !important; } }
