@@ -370,9 +370,9 @@ The search index is rebuilt every time the server starts, so there is nothing el
 - **Web only.** It runs in a browser. It does not answer a real phone number.
 - **Not fast enough to feel like a person.** 4 to 7 seconds is slow for a conversation. See [Speed](#speed-and-where-the-time-goes).
 - **Some answers are missing.** Fees, eligibility, deadlines and the highest placement package are not in the college files yet, so she cannot answer them.
-- **Privacy.** What you say goes to Google (to turn it into text and to answer) and the words she says go to Microsoft's voice service. The names and numbers that people give stay in a file on your computer. On a free Google plan, Google may use the data to improve its products, so read the terms before testing with real students.
+- **Privacy.** What you say goes to Google (to turn it into text and to answer) and the words she says go to Microsoft's voice service. The names and numbers that people give are saved in a small database: a file on your computer when you run it yourself, and a free online Postgres database (Neon) for the live demo. On a free Google plan, Google may use the data to improve its products, so read the terms before testing with real students.
 - **The free voice service is unofficial.** `edge-tts` uses the same service as the Edge browser. It can change or stop without warning.
-- **The server runs on your computer.** If you put it on the internet, it must use HTTPS, or browsers will not allow the microphone.
+- **Two ways to run it.** On your own computer, or online. The live demo runs on free Vercel hosting, which gives it HTTPS (browsers need that for the microphone). Online, a call ends after about 4 minutes.
 - I tested it on Windows with Chrome. I have not tested macOS or Linux.
 
 ---
