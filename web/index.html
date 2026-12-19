@@ -102,6 +102,48 @@
   .facts dt { color: var(--ink-soft); font-size: .85rem; margin-bottom: 2px; }
   .facts dd { margin: 0; font: 700 1.1rem var(--display); overflow-wrap: anywhere; }
   .facts a { color: var(--accent); }
+
+  /* about page */
+  #v-about { max-width: 1000px; }
+  .ab-hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: 36px; align-items: center; padding: 40px; border-radius: 28px; background: var(--rail); color: #fff; }
+  .page .ab-copy h1 { margin: 0 0 14px; font: 800 clamp(2rem, 4.2vw, 3.1rem)/1.04 var(--display); letter-spacing: -.035em; color: #fff; }
+  .ab-copy p { margin: 0 0 22px; max-width: 52ch; color: rgba(255,255,255,.84); font-size: 1.05rem; }
+  .ab-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-bottom: 24px; }
+  .ab-btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; border-radius: 999px; background: var(--yellow); color: #17203A; font: 700 1.05rem var(--display); text-decoration: none; transition: transform .15s; }
+  .ab-btn:hover { transform: translateY(-2px); }
+  .ab-btn .ico { width: 20px; height: 20px; }
+  .ab-link { color: #fff; font-weight: 600; text-underline-offset: 4px; }
+  .ab-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .ab-chips li { padding: 5px 13px; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; color: rgba(255,255,255,.92); font-size: .85rem; }
+  .ab-face { margin: 0; display: grid; justify-items: center; }
+  .ab-photo { width: min(100%, 250px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 5px solid var(--yellow); background: #fff; }
+  .ab-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ab-bars { display: flex; align-items: center; justify-content: center; gap: 6px; height: 46px; margin-top: 20px; }
+  .ab-bars i { display: block; width: 6px; height: var(--h); border-radius: 3px; background: var(--yellow); animation: ab-rise .9s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i) * 45ms); }
+  .ab-bars i:nth-child(even) { background: #6C76D6; }
+  @keyframes ab-rise { from { transform: scaleY(.15); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+  .ab-face figcaption { margin-top: 12px; max-width: 28ch; text-align: center; color: rgba(255,255,255,.66); font-size: .78rem; }
+  .ab-h { margin: 40px 0 14px; font: 700 1.3rem var(--display); letter-spacing: -.015em; }
+  .ab-steps { counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .ab-steps li { counter-increment: step; background: var(--card); border: 1px solid var(--card-line); border-radius: 18px; padding: 20px 22px; }
+  .ab-steps li::before { content: counter(step); display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 12px; border-radius: 50%; background: var(--yellow); color: #17203A; font: 800 1rem var(--display); }
+  .ab-steps b { display: block; margin-bottom: 4px; font: 700 1.08rem var(--display); }
+  .ab-steps span { color: var(--ink-soft); }
+  .ab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .ab-card h3 { margin: 0 0 8px; font: 700 1.1rem var(--display); }
+  .ab-card p { margin: 0; }
+  .ab-card ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+  .ab-ico { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 12px; border-radius: 12px; background: var(--paper); color: var(--accent); }
+  .ab-ico .ico { width: 22px; height: 22px; }
+  .ab-card.note { border-left: 5px solid var(--yellow); }
+  .ab-card.quiet { background: transparent; }
+  .ab-card a { color: var(--accent); }
+  @media (max-width: 900px) {
+    .ab-hero { grid-template-columns: 1fr; padding: 26px 22px; gap: 24px; }
+    .ab-face { order: -1; }
+    .ab-photo { width: 170px; }
+    .ab-steps, .ab-grid { grid-template-columns: 1fr; }
+  }
   
   .stage > * { flex: none; }      /* nothing in the stage may be squeezed: if the window is short, the stage scrolls */
   @media (max-height: 780px) and (min-width: 901px) {
@@ -184,17 +226,44 @@
     </section>
 
     <section class="page" id="v-about" hidden>
-      <h1>About Vani</h1>
-      <p class="lead">Vani is an AI voice assistant for the admission office of Techno Main Salt Lake. You talk to it like you would to a person at the help desk.</p>
-      <div class="blocks">
-        <div class="card"><h2>What it can help with</h2>
-          <ul><li>Courses and how long they run</li><li>Campus facilities and where the college is</li><li>Placement information</li><li>How to reach the admission office</li></ul></div>
-        <div class="card"><h2>What it can do for you</h2>
-          <ul><li>Note your details so the office can get in touch</li><li>Request a campus visit</li><li>Ask the office to call you back</li><li>It repeats your name and number back before saving them</li></ul></div>
-        <div class="card"><h2>What it will not do</h2>
-          <p>It does not guess. If it does not have something confirmed, such as fees, eligibility or deadlines, it says so and offers to ask the admission office to call you back.</p></div>
-        <div class="card"><h2>What happens to your call</h2>
-          <p>Your voice is turned into text by an AI service so the assistant can understand you. The admission office keeps a short written summary of the call and the details you chose to share.</p></div>
+      <div class="ab-hero">
+        <div class="ab-copy">
+          <h1>Ask about admission. Get a straight answer.</h1>
+          <p>Vani is an AI voice assistant for the admission desk of Techno Main Salt Lake. Talk to her, or type, the way you would at the help desk. If she does not know something, she says so and arranges a callback.</p>
+          <div class="ab-cta">
+            <a class="ab-btn" href="#/talk"><span class="ico" data-i="phone"></span>Start a call</a>
+            <a class="ab-link" href="#/contact">Contact the office</a>
+          </div>
+          <ul class="ab-chips"><li>Techno Main Salt Lake, Kolkata</li><li>Affiliated to MAKAUT</li><li>Approved by AICTE</li></ul>
+        </div>
+        <figure class="ab-face">
+          <div class="ab-photo"><img src="/static/avatar3/base.jpg" alt="Vani, the assistant" width="1200" height="1200" decoding="async"></div>
+          <div class="ab-bars" aria-hidden="true"><i style="--h:34%;--i:0"></i><i style="--h:58%;--i:1"></i><i style="--h:86%;--i:2"></i><i style="--h:50%;--i:3"></i><i style="--h:74%;--i:4"></i><i style="--h:38%;--i:5"></i><i style="--h:62%;--i:6"></i><i style="--h:90%;--i:7"></i><i style="--h:46%;--i:8"></i><i style="--h:70%;--i:9"></i><i style="--h:36%;--i:10"></i></div>
+          <figcaption>Vani's face is a computer-made picture, not a real person.</figcaption>
+        </figure>
+      </div>
+
+      <h2 class="ab-h">How a call goes</h2>
+      <ol class="ab-steps">
+        <li><b>You ask</b><span>Speak, or type in the message box during the call.</span></li>
+        <li><b>She checks</b><span>She looks only at the college's own information. She does not guess.</span></li>
+        <li><b>You get an answer, or a callback</b><span>If the office has to answer, she takes your name and number and asks them to call you.</span></li>
+      </ol>
+
+      <h2 class="ab-h">What to expect</h2>
+      <div class="ab-grid">
+        <div class="card ab-card"><div class="ab-ico"><span class="ico" data-i="talk"></span></div><h3>What she can help with</h3>
+          <ul><li>Courses and how long they run</li><li>The campus: hostel, library, sports and festivals</li><li>How students get in: entrance exams such as JEE Main, WBJEE, GATE and PGET, and lateral entry</li><li>Scholarships: that they exist, and who to ask</li><li>Where the college is and how to reach the office</li></ul></div>
+        <div class="card ab-card"><div class="ab-ico"><span class="ico" data-i="phone"></span></div><h3>What she can do for you</h3>
+          <ul><li>Note your details so the office can get in touch</li><li>Request a campus visit</li><li>Ask the office to call you back</li><li>She repeats your name and number back before saving them</li></ul></div>
+        <div class="card ab-card note"><div class="ab-ico"><span class="ico" data-i="shield"></span></div><h3>What she will not do</h3>
+          <p>She does not guess. Fees, dates, documents, seats and placement numbers come from the admission office. If she does not have something confirmed, she says so and offers to arrange a callback.</p></div>
+        <div class="card ab-card"><div class="ab-ico"><span class="ico" data-i="mic"></span></div><h3>Good to know</h3>
+          <ul><li>Press <b>Start call</b> and speak, or use the message box during a call</li><li>Headphones work best in a noisy room</li><li>English only for now</li><li>Calls are short: a few minutes at most</li></ul></div>
+        <div class="card ab-card quiet"><div class="ab-ico"><span class="ico" data-i="info"></span></div><h3>What happens to your call</h3>
+          <p>Your voice goes to Google's AI service, which turns it into text and writes the answers. Her voice comes from Microsoft's voice service. The admission office keeps a short written summary of the call and the details you chose to share. Please share only your name, number and course.</p></div>
+        <div class="card ab-card quiet"><div class="ab-ico"><span class="ico" data-i="mail"></span></div><h3>About this project</h3>
+          <p>Vani is a student project by <a href="https://github.com/YashThakur0421" target="_blank" rel="noopener">Yash Thakur</a>, M.Tech CSE, Techno India Salt Lake. It is not an official service of the college, so please confirm important details with the admission office.</p></div>
       </div>
     </section>
 
