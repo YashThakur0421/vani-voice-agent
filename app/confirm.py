@@ -54,3 +54,32 @@ def readback_confirmed(history_before, user_text, name, phone):
     if phone_digits not in digits_only(spoken):
         return False
     return said_yes(user_text)
+
+
+PHONE_RUN = re.compile(r"\d(?:[\s,.\-]*\d){8,12}")
+
+
+def fix_readback(text, student_messages):
+    """If the AI read the student's phone number back with a wrong digit, put the right digits in.
+
+    The right number is the last 10 digits the student said. Other numbers (such as the college
+    phone) are left alone, because they do not look like the student's number.
+    """
+    expected = ""
+    for said in reversed(student_messages):
+        digits = digits_only(said)
+        if len(digits) >= 10:
+            expected = digits[-10:]
+            break
+    if not expected:
+        return text
+
+    def repair(match):
+        digits = digits_only(match.group(0))
+        if digits == expected:
+            return match.group(0)
+        if digits[:4] != expected[:4] and digits[-4:] != expected[-4:]:
+            return match.group(0)
+        return " ".join(expected[:5]) + ", " + " ".join(expected[5:])
+
+    return PHONE_RUN.sub(repair, text)

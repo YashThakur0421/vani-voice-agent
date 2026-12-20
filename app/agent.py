@@ -8,7 +8,7 @@ from datetime import date
 from dotenv import load_dotenv
 from app.tools import TOOL_DECLARATIONS, VISIT_RULE, init_db, run_tool
 from app.guard import build_allowed, phone_was_said, unknown_contacts
-from app.confirm import CONFIRM_ERROR, readback_confirmed
+from app.confirm import CONFIRM_ERROR, fix_readback, readback_confirmed
 from app.log import debug
 from app.rag import FAQ_FILE, build_index, retrieval_query, search
 
@@ -319,6 +319,10 @@ def run_turn(history, user_text, session=None):
                 if not text:
                     raise LLMError("The AI gave an empty answer. Please try again.")
                 student_text = student_words(history)
+                fixed = fix_readback(text, [m["parts"][0]["text"] for m in history if is_user_text(m)])
+                if fixed != text:
+                    text = fixed
+                    history[-1] = msg("model", text)   # the gate reads this, so keep the right digits
                 checked = apply_guard(text, student_text)
                 if checked != text:
                     history[-1] = msg("model", checked)   # don't keep the invented contact in memory
