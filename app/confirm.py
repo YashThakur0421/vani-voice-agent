@@ -35,11 +35,20 @@ def last_model_text(history):
     return ""
 
 
+HEDGE_WORDS = {"think", "maybe", "wait", "hold", "hmm", "but", "however", "perhaps", "actually"}
+HARMLESS_NO = ("no problem", "no worries", "no issue")      # these start with "no" but mean yes
+
+
 def said_yes(text):
-    words = words_of(text)
-    if set(words) & NO_WORDS:
+    joined = " ".join(words_of(text))
+    for phrase in HARMLESS_NO:
+        joined = joined.replace(phrase, "")
+    words = joined.split()
+    if len(words) > 14:                       # a long speech is not a clear yes
         return False
-    return bool(set(words) & YES_WORDS) or "of course" in " ".join(words)
+    if set(words) & NO_WORDS or set(words) & HEDGE_WORDS:
+        return False
+    return bool(set(words) & YES_WORDS) or "of course" in joined
 
 
 def readback_confirmed(history_before, user_text, name, phone):
@@ -49,7 +58,9 @@ def readback_confirmed(history_before, user_text, name, phone):
     phone_digits = digits_only(phone)[-10:]
     if len(name_letters) < 2 or len(phone_digits) < 10:
         return False
-    if name_letters not in letters_only(spoken):
+    spoken_words = set(words_of(spoken))
+    name_words = words_of(name)
+    if not name_words or not all(word in spoken_words for word in name_words):    # whole words: "Yash" must not match "Yashika"
         return False
     if phone_digits not in digits_only(spoken):
         return False

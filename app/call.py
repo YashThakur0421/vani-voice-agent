@@ -22,8 +22,9 @@ from starlette.websockets import WebSocketDisconnect
 
 from app.agent import GREETING, LLMError, run_turn
 from app.dialogue import (GOODBYE, IDLE_GOODBYE, IDLE_LIMIT, NOT_HEARD, NOT_HEARD_AFTER, TROUBLE,
-                          is_only_goodbye, is_real_speech, readback_pending, silence_for, wants_to_end)
+                          is_only_goodbye, is_real_speech, readback_pending, should_hang_up, silence_for, wants_to_end)
 from app.limits import MAX_CALL_SECONDS, TIME_UP
+from app import clock
 from app.log import debug
 from app.vad import SAMPLE_RATE, SpeechSegmenter, threshold_from
 from app.voice import fetch_mp3, split_sentences, transcribe
@@ -62,7 +63,7 @@ class Call:
         self.not_heard_said = False
         self.playback_done = asyncio.Event()
         self.finished = asyncio.Event()
-        self.started_at = datetime.now()
+        self.started_at = clock.now()
         self.started_clock = now()
         self.tasks = set()
 
@@ -274,7 +275,7 @@ class Call:
             debug(f"(brain) unexpected: {error!r}")
             reply = TROUBLE
         await self.say(reply)
-        if self.session["ended"] or wants_to_end(text):       # the student said bye: hang up even if the brain forgot
+        if self.session["ended"] or should_hang_up(text, reply):       # the student said bye: hang up even if the brain forgot
             await self.finish()
         else:
             await self.resume()

@@ -9,6 +9,7 @@ from dotenv import load_dotenv
 from app.tools import TOOL_DECLARATIONS, VISIT_RULE, init_db, run_tool
 from app.guard import build_allowed, phone_was_said, unknown_contacts
 from app.confirm import CONFIRM_ERROR, fix_readback, readback_confirmed
+from app import clock
 from app.log import debug
 from app.rag import FAQ_FILE, build_index, retrieval_query, search
 
@@ -56,7 +57,7 @@ Never promise jobs, placements, seats, scholarships or admission. The companies 
 When giving contact details, share the admission email and one phone number, and give more only if asked.
 If a list is long, mention the first three or four items and ask which area the student likes.
 
-Today's date is {date.today().isoformat()}, a {date.today():%A}.
+Today's date is {{TODAY}}.
 
 You can save a student's details and request a campus visit by using tools.
 - To save details you need the student's full name, a 10 digit mobile number and the course. Ask for whatever is missing, one thing at a time. Never invent any of them.
@@ -179,9 +180,15 @@ def post_hedged(body, timeout=(4, 8), level=None):
     return response
 
 
+def system_prompt():
+    """The rule book with today's date in India put in at this moment (not when the server started)."""
+    today = clock.today()
+    return SYSTEM_PROMPT.replace("{TODAY}", f"{today.strftime('%A')}, {today.isoformat()}")
+
+
 def ask_raw(messages, context="", retries=2):
     body = {
-        "system_instruction": {"parts": [{"text": SYSTEM_PROMPT + context}]},
+        "system_instruction": {"parts": [{"text": system_prompt() + context}]},
         "contents": messages,
         "tools": [{"functionDeclarations": TOOL_DECLARATIONS}],
     }
@@ -276,8 +283,8 @@ SAVED_LINES = {
 def quick_goodbye(user_text, done):
     """The student said goodbye in the same breath as a successful save or end of call. Say thanks at once,
     instead of waiting for two more rounds with the AI. Returns "" when this does not apply."""
-    from app.dialogue import GOODBYE, wants_to_end
-    if not done or not wants_to_end(user_text) or not all(result.get("ok") for _, result in done):
+    from app.dialogue import GOODBYE, asks_for_more, wants_to_end
+    if not done or not wants_to_end(user_text) or asks_for_more(user_text) or not all(result.get("ok") for _, result in done):
         return ""
     lines = [SAVED_LINES[name] for name, _ in done if name in SAVED_LINES]
     if lines:
@@ -330,7 +337,9 @@ def run_turn(history, user_text, session=None):
             answers = []
             done = []                                   # (tool name, result) for this round
             for call in calls:
-                args = call.get("args", {})
+                args = call.get("args")
+                if not isinstance(args, dict):
+                    args = {}
                 if "phone" in args and not phone_was_said(str(args["phone"]), student_words(history)):
                     result = {"ok": False, "error": "That phone number was not said by the student. Ask them to say their phone number; never guess it."}
                 elif "phone" in args and not readback_confirmed(
@@ -356,8 +365,8 @@ def run_turn(history, user_text, session=None):
                 return closing
 
         raise LLMError("The AI kept asking for tools. Please try again.")
-    except LLMError:
-        del history[start:]   # forget this whole turn, like the old history.pop()
+    except Exception:
+        del history[start:]   # forget this whole turn (also after a crashed tool), so the next turn starts clean
         raise
 
 

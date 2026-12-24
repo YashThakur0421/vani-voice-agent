@@ -3,7 +3,7 @@ import sqlite3
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
-from app import db
+from app import clock, db
 
 DB_FILE = Path(__file__).resolve().parent.parent / "data" / "inquiries.db"
 
@@ -54,10 +54,22 @@ def init_db():
     conn.close()
 
 
+def valid_name(name):
+    """A real-looking name: 2 to 80 characters, letters with spaces, dots, apostrophes or hyphens. No digits."""
+    name = str(name).strip()
+    if not 2 <= len(name) <= 80:
+        return False
+    if sum(ch.isalpha() for ch in name) < 2:
+        return False
+    return all(ch.isalpha() or ch in " .'-" for ch in name)
+
+
 def clean_phone(phone):
     digits = re.sub(r"\D", "", str(phone))
     if len(digits) == 12 and digits.startswith("91"):
         digits = digits[2:]
+    elif len(digits) == 11 and digits.startswith("0"):        # 09876543210: the usual way to write it in India
+        digits = digits[1:]
     if len(digits) != 10 or digits[0] not in "6789":
         return None
     return digits
@@ -68,14 +80,14 @@ RECENT_MINUTES = 30      # the same phone number within this time is treated as 
 
 def recent_cutoff():
     """Rows created before this moment are too old to be 'the same call'."""
-    return (datetime.now() - timedelta(minutes=RECENT_MINUTES)).isoformat(timespec="seconds")
+    return (clock.now() - timedelta(minutes=RECENT_MINUTES)).isoformat(timespec="seconds")
 
 
 def save_inquiry(name, phone, course):
-    name, course = str(name).strip(), str(course).strip()
+    name, course = str(name).strip(), str(course).strip()[:80]
     digits = clean_phone(phone)
 
-    if len(name) < 2:
+    if not valid_name(name):
         return {"ok": False, "error": "Please give the student's full name."}
     if digits is None:
         return {"ok": False, "error": "The phone number must be a 10-digit Indian mobile number that starts with 6, 7, 8 or 9."}
@@ -94,7 +106,7 @@ def save_inquiry(name, phone, course):
         return {"ok": True, "inquiry_id": existing[0], "updated": True}
     cursor = conn.execute(
         "INSERT INTO inquiries (name, phone, course, created_at) VALUES (?, ?, ?, ?)",
-        (name, digits, course, datetime.now().isoformat(timespec="seconds")),
+        (name, digits, course, clock.now().isoformat(timespec="seconds")),
     )
     conn.commit()
     inquiry_id = cursor.lastrowid
@@ -117,7 +129,7 @@ def book_visit(inquiry_id, visit_date, visit_time):
     except ValueError:
         return {"ok": False, "error": "The time must look like 11:00 (24 hour clock)."}
 
-    today = date.today()
+    today = clock.today()
     if day < today:
         return {"ok": False, "error": "That date has already passed."}
     if day > today + timedelta(days=60):
@@ -126,6 +138,8 @@ def book_visit(inquiry_id, visit_date, visit_time):
         return {"ok": False, "error": f"{day.strftime('%A')} is a holiday. The college is closed on Saturday and Sunday, so a visit is not available that day. {VISIT_RULE}"}
     if not (VISIT_OPENS <= at < VISIT_CLOSES):
         return {"ok": False, "error": f"That time is outside visiting hours. {VISIT_RULE} Please choose a time before 4 pm."}
+    if day == today and at <= clock.now().time():
+        return {"ok": False, "error": "That time has already passed today. Please choose a later time or another day."}
 
     conn = db.connect(DB_FILE)
     exists = conn.execute("SELECT 1 FROM inquiries WHERE id = ?", (inquiry_id,)).fetchone()
@@ -134,7 +148,7 @@ def book_visit(inquiry_id, visit_date, visit_time):
         return {"ok": False, "error": "No saved inquiry with that id. Save the student's details first."}
     cursor = conn.execute(
         "INSERT INTO visit_requests (inquiry_id, visit_date, visit_time, created_at) VALUES (?, ?, ?, ?)",
-        (inquiry_id, visit_date, visit_time, datetime.now().isoformat(timespec="seconds")),
+        (inquiry_id, visit_date, visit_time, clock.now().isoformat(timespec="seconds")),
     )
     conn.commit()
     request_id = cursor.lastrowid
@@ -143,10 +157,10 @@ def book_visit(inquiry_id, visit_date, visit_time):
 
 
 def request_callback(name, phone, reason):
-    name, reason = str(name).strip(), str(reason).strip()
+    name, reason = str(name).strip(), str(reason).strip()[:300]
     digits = clean_phone(phone)
 
-    if len(name) < 2:
+    if not valid_name(name):
         return {"ok": False, "error": "Please give the student's full name."}
     if digits is None:
         return {"ok": False, "error": "The phone number must be a 10-digit Indian mobile number that starts with 6, 7, 8 or 9."}
@@ -166,7 +180,7 @@ def request_callback(name, phone, reason):
         return {"ok": True, "callback_id": existing[0], "status": "pending", "updated": True}
     cursor = conn.execute(
         "INSERT INTO callbacks (name, phone, reason, created_at) VALUES (?, ?, ?, ?)",
-        (name, digits, reason, datetime.now().isoformat(timespec="seconds")),
+        (name, digits, reason, clock.now().isoformat(timespec="seconds")),
     )
     conn.commit()
     callback_id = cursor.lastrowid

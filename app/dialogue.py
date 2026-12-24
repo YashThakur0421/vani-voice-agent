@@ -10,7 +10,7 @@ TROUBLE = "Sorry, I am having a problem right now. Could you please say that aga
 
 IDLE_LIMIT = 20          # seconds without real speech before we hang up
 NOT_HEARD_AFTER = 9      # seconds of silence before asking "are you still there?"
-JUNK = {"you"}           # a lone "you" is what the offline Whisper model imagines in silence
+JUNK = {"you", "no speech", "silence", "background noise", "music", "noise", "inaudible", "applause", "laughter", "thank you for watching"}           # a lone "you" is what the offline Whisper model imagines in silence
 GOODBYE_WORDS = {"bye", "goodbye"}
 GOODBYE_PHRASES = ("that's all", "that is all", "nothing else")
 
@@ -47,8 +47,25 @@ def readback_pending(history):
 
 
 def is_real_speech(text):
+    stripped = text.strip()
+    if stripped[:1] in "[(" and stripped[-1:] in "])":       # "[silence]", "(background noise)": a note, not speech
+        return False
     words = words_of(text)
     return bool(words) and " ".join(words) not in JUNK
+
+
+CONTINUE_WORDS = {"but", "wait", "also", "more", "another", "what", "what's", "how", "how's", "when", "where",
+                  "why", "which", "who", "tell", "can", "could", "however", "actually", "hold"}
+
+
+def asks_for_more(text):
+    """True if the student said goodbye but is clearly still asking or adding something."""
+    return "?" in text or bool(CONTINUE_WORDS & set(words_of(text)))
+
+
+def should_hang_up(text, reply):
+    """Hang up after her answer only if the student said goodbye, asked for nothing more, and her answer is not a read-back (a phone number waiting for a yes)."""
+    return wants_to_end(text) and not asks_for_more(text) and len(digits_only(reply)) < 10
 
 
 def silence_for(last_reply):

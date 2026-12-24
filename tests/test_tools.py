@@ -48,17 +48,19 @@ class ToolTests(unittest.TestCase):
 
     def test_sql_injection_text_is_just_text(self):
         evil = "Robert'); DROP TABLE inquiries;--"
-        self.assertTrue(tools.save_inquiry(evil, "9876543210", "BCA")["ok"])
+        # a name like this is refused now, so the attack text goes in the course, which is free text
+        self.assertTrue(tools.save_inquiry("Robert Tables", "9876543210", evil)["ok"])
         rows = tools.list_inquiries()
         self.assertEqual(len(rows), 1)
-        self.assertEqual(rows[0][1], evil)
+        self.assertEqual(rows[0][1], "Robert Tables")
+        self.assertIn(evil, tuple(rows[0]))
 
     # ---- book_visit ----
 
     def test_book_visit_ok(self):
         inquiry_id = self.new_inquiry()
         today = date.today()
-        first = today                          # the two ends of the 60 day window, each moved to a working day (visits are Monday to Friday)
+        first = today + timedelta(days=1)      # tomorrow, so the test does not depend on the time of day; the two ends of the 60 day window, each moved to a working day (visits are Monday to Friday)
         while first.weekday() >= 5:
             first += timedelta(days=1)
         last = today + timedelta(days=60)
